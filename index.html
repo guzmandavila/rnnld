@@ -211,6 +211,8 @@
   .seg{position:absolute;top:5px;bottom:5px;border-radius:2px;padding:5px 8px;font-size:11px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;border:1px solid rgba(255,255,255,.15);outline:2px solid transparent;transition:filter .2s,opacity .3s,outline-color .2s}
   .seg:hover{filter:brightness(1.2)}
   .seg.act{outline-color:#fff}
+  button.seg{font-family:inherit;color:inherit;text-align:left;line-height:inherit}
+  .seg:focus-visible{outline-color:var(--hi)}
   .seg.off{opacity:.18;pointer-events:none}
   .seg.v1{background:color-mix(in srgb,var(--v1) 75%,#000)}
   .seg.v2{background:color-mix(in srgb,var(--v2) 70%,#000)}
@@ -332,7 +334,7 @@
   .phases{margin-top:16px}
   .phases span{border-top:2px solid var(--c);padding-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
   .fdet{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;padding:20px 22px;border-top:1px solid var(--line);min-height:150px}
-  .fdet h4{font-size:20px;margin:6px 0 8px}
+  .fdet h3{font-size:20px;margin:6px 0 8px}
   .fdet p{color:var(--soft);font-size:14px}
   .fdet ul{list-style:none;margin-top:8px;display:grid;gap:6px}
   .fdet li{font-size:14px;padding-left:14px;position:relative}
@@ -349,6 +351,7 @@
   .tk .tn{position:absolute;top:7px;left:9px;font-family:var(--mono);font-size:10px;color:rgba(235,232,225,.75);text-shadow:0 1px 2px #000}
   .tk .pr{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--hi)}
   .tk.play{outline:1px solid var(--hi);outline-offset:-1px;z-index:1}
+  .tk:focus-visible{outline:2px solid var(--hi);outline-offset:-2px;z-index:1}
   @media (max-width:900px){.bgrid{grid-template-columns:repeat(2,1fr)}}
   .fx{margin-top:14px;display:grid;grid-template-columns:1fr 1.4fr}
   .fx .pc p{color:var(--soft);font-size:14px;margin-top:8px}
@@ -575,7 +578,7 @@
       <a href="#color">Color y audio</a><a href="#proceso">Proceso</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a>
     </nav>
     <a href="#contacto" class="cta">Cotizar proyecto</a>
-    <button class="burger" aria-label="Menú" id="burger">☰</button>
+    <button class="burger" aria-label="Menú" id="burger" aria-expanded="false" aria-controls="tabs">☰</button>
   </div>
 </header>
 
@@ -629,8 +632,8 @@
     <div class="shead reveal">
       <div><span class="mono">Línea de tiempo · trabajos</span><h2>Trabajos</h2></div>
       <div class="filters" id="filters">
-        <button class="on" data-f="all">Todo</button><button data-f="reel">Reels</button><button data-f="entrevista">Entrevistas</button>
-        <button data-f="bts">Detrás de cámara</button><button data-f="corporativo">Corporativo</button><button data-f="documental">Documentales y reportajes</button><button data-f="industrial">Procesos industriales</button><button data-f="musica">Música en vivo</button>
+        <button class="on" data-f="all" aria-pressed="true">Todo</button><button data-f="reel" aria-pressed="false">Reels</button><button data-f="entrevista" aria-pressed="false">Entrevistas</button>
+        <button data-f="bts" aria-pressed="false">Detrás de cámara</button><button data-f="corporativo" aria-pressed="false">Corporativo</button><button data-f="documental" aria-pressed="false">Documentales y reportajes</button><button data-f="industrial" aria-pressed="false">Procesos industriales</button><button data-f="musica" aria-pressed="false">Música en vivo</button>
       </div>
     </div>
     <div class="edit reveal">
@@ -865,7 +868,7 @@
   <i class="nprog" id="nprog"></i>
 </div>
 
-<div class="modal" id="modal"><button class="x" aria-label="Cerrar">×</button><div class="box" id="mbox"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor"><button class="x" aria-label="Cerrar">×</button><div class="box" id="mbox"></div></div>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -878,8 +881,8 @@ const toTC=fr=>`${pad(Math.floor(fr/90000))}:${pad(Math.floor(fr/1500)%60)}:${pa
 const VIDEOS={reel:"assets/showreel.mp4"};
 
 /* ---------- Menú móvil ---------- */
-$('#burger').onclick=()=>$('#tabs').classList.toggle('open');
-$$('#tabs a').forEach(a=>a.onclick=()=>$('#tabs').classList.remove('open'));
+$('#burger').onclick=()=>$('#burger').setAttribute('aria-expanded',$('#tabs').classList.toggle('open'));
+$$('#tabs a').forEach(a=>a.onclick=()=>{$('#tabs').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')});
 
 /* ---------- Timecode del hero ---------- */
 let hf=0;setInterval(()=>{hf++;$('#heroTc').textContent=toTC(hf)},40);
@@ -889,10 +892,18 @@ function openVideo(key,vertical){const id=VIDEOS[key];$('#mbox').classList.toggl
   $('#mbox').innerHTML=!id?'':/\.(mp4|webm|mov)$/i.test(id)?`<video src="${id}" poster="${key==='reel'?'assets/fondo.jpg':`assets/trabajos/${key}.jpg`}" controls autoplay playsinline></video>`
    :`<iframe src="https://www.youtube.com/embed/${id.split('@')[0]}?autoplay=1&rel=0${id.includes('@')?'&start='+id.split('@')[1]:''}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
   if(!id)$('#mbox').innerHTML=`<div class="msg"><div><p class="mono">Reproductor</p><p style="margin-top:10px;font-size:20px">Aquí se reproduce tu video de YouTube o Vimeo.</p><p style="color:var(--mut);margin-top:6px">Agrega su ID en el objeto VIDEOS del código.</p></div></div>`;
-  $('#modal').classList.add('open')}
+  showModal()}
 function openImage(src,alt){$('#mbox').classList.remove('vert');$('#mbox').classList.add('poster');
-  $('#mbox').innerHTML=`<img src="${src}" alt="${alt}">`;$('#modal').classList.add('open')}
-const closeModal=()=>{$('#modal').classList.remove('open');$('#mbox').innerHTML=''};
+  $('#mbox').innerHTML=`<img src="${src}" alt="${alt}">`;showModal()}
+// Al abrir, el foco pasa a "Cerrar"; al cerrar, vuelve al botón que abrió el reproductor
+let mReturn=null;
+function showModal(){if(!$('#modal').classList.contains('open'))mReturn=document.activeElement;$('#modal').classList.add('open');$('#modal .x').focus()}
+const closeModal=()=>{if(!$('#modal').classList.contains('open'))return;$('#modal').classList.remove('open');$('#mbox').innerHTML='';
+  if(mReturn&&mReturn.isConnected)mReturn.focus();mReturn=null};
+// Tab no sale del reproductor mientras está abierto
+$('#modal').addEventListener('keydown',e=>{if(e.key!=='Tab')return;
+  const f=[...$('#modal').querySelectorAll('button,video[controls],iframe')];if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 $('#modal').onclick=e=>{if(e.target.id==='modal'||e.target.classList.contains('x'))closeModal()};
 $$('[data-video]').forEach(b=>b.onclick=()=>openVideo(b.dataset.video));
 
@@ -941,7 +952,7 @@ const lens=wts.map(x=>x/tw*100);const starts=[];lens.reduce((a,l)=>(starts.push(
 const secStart=[];WORKS.reduce((a,w)=>(secStart.push(a),a+w.dur),0);
 const lv1=$('#lv1');
 WORKS.forEach((w,i)=>{const st=`left:${starts[i]}%;width:calc(${lens[i]}% - 3px)`;
-  lv1.insertAdjacentHTML('beforeend',`<div class="seg v1" data-i="${i}" style="${st}" title="${w.t}">${w.t}</div>`);
+  lv1.insertAdjacentHTML('beforeend',`<button type="button" class="seg v1" data-i="${i}" style="${st}" title="${w.t}" aria-pressed="false">${w.t}</button>`);
   $('#lv2').insertAdjacentHTML('beforeend',`<div class="seg v2" data-i="${i}" style="left:${starts[i]+.6}%;width:${lens[i]*.5}%">Título · ${w.s.split(' · ')[0]}</div>`);
   $('#la1').insertAdjacentHTML('beforeend',`<div class="seg a" data-i="${i}" style="${st};background-image:url(assets/trabajos/${w.f}-onda.png);background-size:100% 100%"${w.yt?' title="Onda referencial"':''}></div>`)});
 $('#la2').innerHTML=`<div class="seg m" style="left:0;width:44%"><canvas></canvas></div><div class="seg m" style="left:45%;width:55%"><canvas></canvas></div>`;
@@ -961,6 +972,7 @@ function show(i){cur=i;const w=WORKS[i],img=`assets/trabajos/${w.f}.jpg`;$('.edi
   $('#vimg').style.backgroundImage=`url(${img})`;$('#vposter').src=img;$('#vposter').alt=w.t;$('#vt').textContent=w.t;$('#vs').textContent=w.s;
   $('#vname').textContent=w.yt?'youtube · '+w.f:w.f+'.mp4';
   $$('.seg[data-i]').forEach(s=>s.classList.toggle('act',+s.dataset.i===i));
+  $$('.seg.v1').forEach(s=>s.setAttribute('aria-pressed',+s.dataset.i===i));
   const extra=(w.client?`<div class="row"><span>Cliente</span><span>${w.client}</span></div>`:'')+(w.year?`<div class="row"><span>Año</span><span>${w.year}</span></div>`:'');
   $('#insp').innerHTML=`<h3>${w.t}</h3><p>${w.d}</p><div class="row"><span>Formato</span><span>${w.s}</span></div><div class="row"><span>Duración</span><span>${fmtDur(w.dur)}</span></div><div class="row"><span>Aspecto</span><span>${w.vert?'9:16 vertical':'16:9 horizontal'}</span></div>${extra}<div class="roles">${(w.roles||[]).map(r=>`<span>${r}</span>`).join('')}</div><button class="cta" id="watch"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Ver video completo</button>`;
   $('#watch').onclick=()=>openVideo(w.f,w.vert)}
@@ -980,8 +992,9 @@ let last;(function loop(t){if(playing&&last){let p=pos+(t-last)/1000*1.6;const i
     if(i>=0&&!ok(i)){const nx=visible().find(k=>k>i);if(nx===undefined){playing=false;$('#play').innerHTML=ICO.play;p=pos}else p=starts[nx]}
     if(p>=99.8){playing=false;$('#play').innerHTML=ICO.play}setPos(p)}last=t;requestAnimationFrame(loop)})();
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
-  $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('#filters button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
   $$('.seg[data-i]').forEach(s=>s.classList.toggle('off',!ok(+s.dataset.i)));
+  $$('.seg.v1').forEach(s=>s.disabled=!ok(+s.dataset.i));
   const v=visible();$('#count').textContent=`${v.length} proyecto${v.length>1?"s":""} · 23.976 fps`;jump(v[0])};
 // Atajos J K L (solo cuando la sección de trabajos está en pantalla)
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
@@ -1012,7 +1025,7 @@ function collab(k){const c=COLLABS[k];
     </div>
     <div class="cfv"><button class="cft" style="background-image:url(${c.still})" data-c="${k}" aria-label="Ver tráiler"><span class="ivplay"></span><i>TRÁILER</i></button>
       <button class="cta ghost" data-c="${k}">Ver tráiler</button></div>
-  </div>${COLLABS.length>1?`<div class="cgrid">${COLLABS.map((o,j)=>`<button class="${j===k?'on':''}" data-pick="${j}"><div class="pp" style="background-image:url(${o.img})"></div><b>${o.t}</b><span>${o.inst} · ${o.rol}</span></button>`).join('')}</div>`:''}`;
+  </div>${COLLABS.length>1?`<div class="cgrid">${COLLABS.map((o,j)=>`<button class="${j===k?'on':''}" data-pick="${j}" aria-pressed="${j===k}"><div class="pp" style="background-image:url(${o.img})"></div><b>${o.t}</b><span>${o.inst} · ${o.rol}</span></button>`).join('')}</div>`:''}`;
   $$('#collabs [data-c]').forEach(b=>b.onclick=()=>openVideo('collab'+b.dataset.c));
   $$('#collabs [data-zoom]').forEach(b=>b.onclick=()=>openImage(COLLABS[+b.dataset.zoom].imgL||COLLABS[+b.dataset.zoom].img,'Afiche de '+COLLABS[+b.dataset.zoom].t));
   $$('#collabs [data-pick]').forEach(b=>b.onclick=()=>collab(+b.dataset.pick))}
@@ -1025,7 +1038,7 @@ const SCENES=[{f:"piel",n:"Piel"},{f:"retrato",n:"Retrato"},{f:"entrevista",n:"E
 function scene(i){const f=SCENES[i].f;
   $('#gA').innerHTML=`<img src="assets/color/${f}-log.jpg" alt="${SCENES[i].n}, material plano antes de colorizar">`;
   $('#gB').innerHTML=`<img src="assets/color/${f}.jpg" alt="${SCENES[i].n}, con etalonaje">`;
-  $$('#scenes button').forEach((b,k)=>b.classList.toggle('on',k===i))}
+  $$('#scenes button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)})}
 $('#scenes').innerHTML=SCENES.map((sc,i)=>`<button style="background-image:url(assets/color/mini/${sc.f}.jpg)" title="${sc.n}"><span>${sc.n}</span></button>`).join('');
 $$('#scenes button').forEach((b,i)=>b.onclick=()=>scene(i));
 scene(0);
@@ -1052,7 +1065,7 @@ function flowCenter(i){if(innerWidth>640)return;const w=$('.nodes-wrap'),n=$$('.
   w.scrollTo({left:w.scrollLeft+(nr.left-wr.left)-(w.clientWidth-nr.width)/2,behavior:'smooth'})}
 function flowSet(i){fi=i;flowCenter(i);$$('.node').forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('past',k<i)});
   const f=FLOW[i];
-  $('#fdet').innerHTML=`<div><span class="mono">Nodo ${String(i+1).padStart(2,'0')} · ${f.s}</span><h4>${f.n}</h4><p>${f.d}</p></div>
+  $('#fdet').innerHTML=`<div><span class="mono">Nodo ${String(i+1).padStart(2,'0')} · ${f.s}</span><h3>${f.n}</h3><p>${f.d}</p></div>
    <div><span class="mono">Lo que recibes</span><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul></div>
    <div><span class="mono">Avance del proyecto</span><p style="margin-top:8px;font-family:var(--mono);font-size:22px;color:var(--tx)">${String(i+1).padStart(2,'0')} / 07</p><div class="bar"><i style="width:${(i+1)/FLOW.length*100}%"></i></div></div>`}
 function flowTick(){if(!fAuto)return;flowSet((fi+1)%FLOW.length)}
@@ -1078,14 +1091,16 @@ const TOMAS=[["colibri","Colibrí en la mano","DOC","0.9 s"],["playa-amanecer","
  ["ninos","Niños en la escuela","DOC","1.6 s"],["almuerzo","Almuerzo comunitario","DOC","1.7 s"],["proa","En la proa","DOC","0.7 s"],["campo-seco","Campo seco","DOC","2.3 s"],
  ["arroz","Manos y arroz","DOC","1.4 s"],["plato","Plato · detalle","CANOA","4.0 s"],["niebla","Niebla en la selva","DOC","2.3 s"],["pizza","Pizza al horno","CANOA","2.1 s"],
  ["dosel","Selva desde arriba","DOC","2.6 s"],["flores","Flores frente al mar","CANOA","2.4 s"],["cabanas","Cabañas","CANOA","4.0 s"],["mono","Mono","DOC","0.9 s"]];
-$('#bgrid').innerHTML=TOMAS.map((t,i)=>`<div class="tk" data-i="${i}"><video muted playsinline preload="none" poster="assets/tomas/${t[0]}.jpg" src="assets/tomas/${t[0]}.mp4"></video><span class="tn">${t[2]}_${String(i+1).padStart(3,'0')}</span><div class="tl"><span>${t[1]}</span><i>${t[3]}</i></div><span class="pr"></span></div>`).join('');
+$('#bgrid').innerHTML=TOMAS.map((t,i)=>`<div class="tk" data-i="${i}" tabindex="0" role="button" aria-label="Reproducir toma: ${t[1]}"><video muted playsinline preload="none" poster="assets/tomas/${t[0]}.jpg" src="assets/tomas/${t[0]}.mp4"></video><span class="tn">${t[2]}_${String(i+1).padStart(3,'0')}</span><div class="tl"><span>${t[1]}</span><i>${t[3]}</i></div><span class="pr"></span></div>`).join('');
 $$('.tk').forEach(tk=>{const v=tk.querySelector('video'),pr=tk.querySelector('.pr'),d=tk.querySelector('.tl i');
   v.addEventListener('timeupdate',()=>{pr.style.width=(v.currentTime/v.duration*100||0)+'%'});
   const go=()=>{tk.classList.add('play');v.currentTime=0;v.play().catch(()=>{})};
   const stop=()=>{tk.classList.remove('play');v.pause();v.currentTime=0;pr.style.width=0};
   v.addEventListener('ended',()=>{tk.classList.remove('play')});   /* queda en el último cuadro: sin salto */
   tk.addEventListener('mouseenter',go);tk.addEventListener('mouseleave',stop);
-  tk.addEventListener('click',()=>{v.paused?go():stop()})});
+  tk.addEventListener('click',()=>{v.paused?go():stop()});
+  tk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();v.paused?go():stop()}});
+  tk.addEventListener('blur',stop)});
 // En pantallas táctiles: cada toma se reproduce una vez al aparecer
 if(matchMedia('(hover:none)').matches){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target.querySelector('video');e.target.classList.add('play');v.play().catch(()=>{});io2.unobserve(e.target)}}),{threshold:.7});$$('.tk').forEach(t=>io2.observe(t))}
 
@@ -1102,7 +1117,7 @@ const IV=[{k:"cabana",d:12.6,n:"Jerry Toth",r:"Cofundador de TMA · en la cabañ
   function load(i,play){cur=i;const x=IV[i];v.src=`assets/entrevistas/${x.k}.mp4`;v.poster=`assets/entrevistas/${x.k}.jpg`;
     $('#ivw0').src=$('#ivw2').src=`assets/entrevistas/${x.k}-onda.png`;$('#ivname').textContent=x.n;$('#ivt').textContent='00:00 / '+fmt(x.d);$('#ivrole').textContent=x.r;
     $('#ivw1').style.clipPath='inset(0 100% 0 0)';$('#ivh').style.left='0';
-    $$('#ivl button').forEach((b,k)=>b.classList.toggle('on',k===i));box.classList.remove('playing');if(play)v.play().catch(()=>{})}
+    $$('#ivl button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});box.classList.remove('playing');if(play)v.play().catch(()=>{})}
   v.addEventListener('loadedmetadata',()=>{$('#ivt').textContent='00:00 / '+fmt(v.duration)});
   v.addEventListener('timeupdate',()=>{const f=v.currentTime/v.duration||0;$('#ivw1').style.clipPath=`inset(0 ${100-f*100}% 0 0)`;$('#ivh').style.left=f*100+'%';$('#ivt').textContent=fmt(v.currentTime)+' / '+fmt(v.duration||0)});
   v.addEventListener('play',()=>box.classList.add('playing'));v.addEventListener('pause',()=>box.classList.remove('playing'));
