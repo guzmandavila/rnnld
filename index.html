@@ -405,16 +405,49 @@
   @media (max-width:480px){.logos{grid-template-columns:repeat(2,1fr)}.logos::after{grid-column:span 1}}
 
   /* ---------- 7. CONTACTO = exportar ---------- */
-  .contact{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
-  .form{display:grid;gap:12px}
-  .form label{display:grid;gap:5px;font-size:12px;color:var(--mut)}
-  .form input,.form select,.form textarea{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:11px;color:var(--tx);font:inherit;font-size:14px}
-  .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--hi)}
-  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .progress{height:6px;border-radius:3px;background:var(--bg);overflow:hidden;display:none}
-  .progress i{display:block;height:100%;width:0;background:var(--hi)}
+  /* Presets (servicios) + inspector */
+  .pick{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+  .pre{display:grid}
+  .pre button{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;min-height:66px;padding:10px 14px 10px 10px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:var(--tx);cursor:pointer;transition:background .2s}
+  .pre button:last-child{border-bottom:0}
+  .pre button:hover{background:var(--p2)}
+  .pre button[aria-pressed="true"]{background:#2a2418;box-shadow:inset 3px 0 0 var(--hi)}
+  .pre button:focus-visible{outline:2px solid var(--hi);outline-offset:-2px}
+  .pth{display:block;height:54px;background:#000 center/cover;border:1px solid var(--line)}
+  .pth.v{width:31px;height:56px;justify-self:center}
+  .pth.g{background:var(--p2)}
+  .pth.g svg{display:block;width:100%;height:100%}
+  .pnm b{display:block;font-size:15px;font-weight:600}
+  .pnm span{font-family:var(--mono);font-size:11px;color:var(--mut)}
+  .insp{position:sticky;top:calc(var(--navh) + 12px)}
+  .insp .pc{display:grid;gap:14px;align-content:start}
+  .inh{color:var(--soft);font-size:15px}
+  .inc{list-style:none;display:grid;gap:8px}
+  .inc[hidden],.imeta[hidden]{display:none}
+  .inc li{display:flex;gap:10px;font-size:14px}
+  .inc li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;background:var(--hi)}
+  .imeta{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+  .imeta span:first-child{color:var(--mut)}
+  .iname{display:grid;gap:5px;font-size:12px;color:var(--mut)}
+  .iname input{background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:11px;color:var(--tx);font:inherit;font-size:14px}
+  .iname input:focus{outline:none;border-color:var(--hi)}
+  .insp .cta{width:100%;justify-content:center;min-height:46px;white-space:normal;text-align:center}
+  .cta.wsp{background:#25d366;color:#04210f}
+  .cta.wsp:hover{background:#45de80}
   .done{display:none;color:var(--a1);font-size:14px}
-  .dest{display:flex;flex-direction:column}
+  .done.on{display:block}
+  .me{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--soft)}
+  .me img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 30%;flex:none}
+  .pbar{display:none}
+  .destrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:stretch}
+  @media (max-width:900px){.pick,.destrow{grid-template-columns:1fr}.insp{position:static}}
+  @media (max-width:640px){
+    .pre button{grid-template-columns:64px 1fr;gap:12px;padding:10px 8px}
+    .pth{height:40px}.pth.v{width:24px;height:42px}
+    .pbar.on{display:flex;position:sticky;bottom:calc(var(--tlh) + 8px);z-index:5;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--p2);border:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.5)}
+    .pbar b{display:block;font-size:14px}.pbar span span{font-size:12px;color:var(--mut)}
+    .pbar .cta{min-height:44px;flex:none}
+    .pbar.on.near{display:none}}
   .ig{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:24px;border-bottom:1px solid var(--line);transition:background .2s}
   .ig:hover{background:var(--p2)}
   .igav{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#d9a23b,#a5473b,#6b4f8a,#d9a23b)}
@@ -424,42 +457,17 @@
   .igt span:last-child{color:var(--soft);font-size:14px}
   .igb{border:1px solid var(--line);padding:10px 14px;border-radius:2px;font-size:13px;white-space:nowrap;transition:.2s}
   .ig:hover .igb{border-color:var(--hi);color:var(--hi)}
-  .wa{padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex:1;justify-content:center}
+  .wa{padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
   .wa h3{font-size:24px}
   .wa p{color:var(--soft);font-size:15px;max-width:42ch;margin-bottom:6px}
   @media (max-width:640px){.ig{grid-template-columns:auto 1fr;padding:20px}.igav{width:68px;height:68px}.igb{grid-column:1/-1;text-align:center;min-height:44px;display:grid;place-items:center}.wa{padding:20px}.wa .cta{width:100%;justify-content:center;min-height:44px}}
-  .pitch{margin-bottom:18px}
-  .pitch h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.01em;margin-bottom:6px}
-  .pitch p{color:var(--soft);font-size:15px;max-width:52ch}
-  .cal{border:1px solid var(--line);background:var(--bg);padding:12px 14px;display:grid;gap:10px}
-  .calh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-  .calh .lab{font-size:12px;color:var(--mut)}
-  .caln{display:flex;justify-content:space-between;align-items:center}
-  .caln b{font-size:14px;font-weight:600}
-  .caln button{width:36px;height:32px;background:none;border:1px solid var(--line);border-radius:2px;color:var(--tx);cursor:pointer;font-size:18px;line-height:1}
-  .caln button:disabled{opacity:.3;cursor:default}
-  .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-  .calg .dw{font-family:var(--mono);font-size:11px;color:var(--mut);text-align:center;padding:2px 0}
-  .calg button{height:36px;background:var(--p);border:1px solid transparent;border-radius:2px;color:var(--tx);cursor:pointer;font-size:13px;position:relative}
-  .calg button:hover:not(:disabled){border-color:var(--mut)}
-  .calg button:disabled{color:#4a4945;background:none;cursor:default}
-  .calg button.hoy{border-color:var(--line)}
-  .calg button.ent{background:var(--rec);color:#fff;font-weight:600}
-  .calr{color:var(--soft);min-height:1.4em}
-  @media (max-width:640px){.calg button{height:40px}}
-  .rq{border:1px solid var(--line);background:var(--bg);padding:12px 14px;display:grid;gap:4px}
-  .rqh{display:flex;justify-content:space-between;color:var(--mut)}
-  .rq b{font-size:16px}.rq #rqd{color:var(--soft)}
-  .rqbar{display:block;height:3px;background:var(--line);margin-top:6px}
-  .rqbar i{display:block;height:100%;width:0;background:var(--hi);transition:width .35s}
-  .send{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-  .send .mono{color:var(--mut)}
   .wa>.mono{color:var(--mut)}
   .roles{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
   .roles button{background:var(--p2);border:1px solid var(--line);padding:8px 12px;border-radius:2px;cursor:pointer;font-size:13px;color:var(--tx)}
   .roles button:hover{border-color:var(--mut)}
   .roles button.on{border-color:var(--hi);color:var(--hi)}
-  @media (max-width:640px){.send .cta{width:100%;justify-content:center;min-height:44px}.roles button{min-height:40px}}
+  @media (max-width:640px){.roles button{min-height:40px}}
+  .destrow .ig{border-bottom:0}
   .links a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);transition:padding .2s,color .2s}
   .links a:hover{color:var(--hi)}
 
@@ -800,59 +808,46 @@
   <div class="wrap">
     <div class="shead reveal">
       <div><span class="mono">Exportar · nuevo proyecto</span><h2>Contacto</h2></div>
-      <p>Cuéntame qué necesitas y te devuelvo una propuesta clara: enfoque, tiempos y presupuesto. Respondo en menos de 24 horas.</p>
+      <p>Elige qué quieres hacer: te digo qué incluye y cuánto tarda. Los precios te los paso por WhatsApp, según tu proyecto.</p>
     </div>
-    <div class="contact reveal">
-      <div class="panel"><div class="ph"><b>AJUSTES DE EXPORTACIÓN</b><span class="mono">tu proyecto</span></div>
-        <div class="pc">
-          <!-- Al enviar, abre WhatsApp con el mensaje ya escrito (número en WA_NUM del script) -->
-          <div class="pitch">
-            <h3>Cada pieza, pensada para su objetivo.</h3>
-            <p>De un recorrido inmobiliario a un documental. 14 años produciendo para marcas como Vistazo y Pronaca.</p>
-          </div>
-          <form class="form" id="form">
-            <div class="g2"><label>Nombre<input required name="nombre" placeholder="Tu nombre"></label><label>Empresa / marca<input name="empresa" placeholder="Opcional"></label></div>
-            <div class="g2">
-              <label>Formato<select name="formato"><option>Reportaje / documental</option><option>Reels para redes</option><option>Tomas de drone</option><option>Entrevista / podcast en video</option><option>Solo postproducción</option><option>Página web, app o herramienta</option><option>Otro</option></select></label>
-              <label>Duración aprox.<select name="duracion"><option>&lt; 1 min</option><option>1 – 5 min</option><option>5 – 20 min</option><option>&gt; 20 min</option></select></label>
-            </div>
-            <div class="cal" id="cal">
-              <div class="calh"><span class="lab">Fecha de entrega estimada</span></div>
-              <div class="caln"><button type="button" id="calPrev" aria-label="Mes anterior">‹</button><b id="calMes"></b><button type="button" id="calNext" aria-label="Mes siguiente">›</button></div>
-              <div class="calg" id="calG"></div>
-              <p class="calr mono" id="calR">Toca un día. Si aún no la tienes, déjalo en blanco.</p>
-              <input type="hidden" name="entrega">
-            </div>
-            <label>Presupuesto<select name="presupuesto"><option>Por definir</option><option>Menos de $500</option><option>$500 – $1.500</option><option>$1.500 – $5.000</option><option>Más de $5.000</option></select></label>
-            <label>Notas del proyecto<textarea rows="4" name="mensaje" placeholder="Ej.: un video de 2 minutos para lanzar nuestro producto en Instagram y LinkedIn."></textarea></label>
-            <div class="rq" aria-live="polite"><div class="rqh mono"><span>COLA DE RENDER</span><span id="rqp">0%</span></div>
-              <b id="rqt">Tu proyecto</b><span id="rqd" class="mono">Reportaje / documental · &lt; 1 min</span>
-              <i class="rqbar"><i id="rqbar"></i></i></div>
-            <div class="send"><button class="cta" type="submit">Quiero mi propuesta</button>
-              <span class="mono">sin compromiso · respuesta en menos de 24 h · llega directo a mi WhatsApp</span></div>
-            <div class="done" id="done">Listo. Se abrió WhatsApp con tu mensaje: solo dale enviar.</div>
-          </form>
-        </div></div>
-      <div class="panel dest"><div class="ph"><b>DESTINOS</b><span class="mono">redes y chat directo</span></div>
-        <a class="ig" href="https://instagram.com/guzzmandro" target="_blank" rel="noopener">
-          <span class="igav"><img src="assets/fotos/retrato.jpg" alt="" loading="lazy"></span>
-          <span class="igt"><span class="mono">Instagram</span><b>@guzzmandro</b><span>Rodajes, detrás de cámara y trabajos recientes.</span></span>
-          <span class="igb">Ver perfil</span>
-        </a>
-        <div class="wa">
-          <span class="mono">Red de colaboradores</span>
-          <h3>¿Quieres trabajar conmigo?</h3>
-          <p>Estoy armando una red de creativos para delegar proyectos. Si eres de alguno de estos oficios, elige el tuyo y mándame tu portafolio.</p>
-          <div class="roles" id="roles">
-            <button type="button">Camarógrafo</button><button type="button">Piloto de drone</button><button type="button">Editor</button>
-            <button type="button">Colorista</button><button type="button">Sonidista</button><button type="button">Motion graphics</button>
-          </div>
-          <a class="cta" id="unirme" href="#" target="_blank" rel="noopener">Unirme a la red</a>
-        </div>
-        <!-- Ocultos por ahora:
-        <a href="https://vimeo.com/USUARIO" target="_blank" rel="noopener">Vimeo</a>
-        <a href="https://youtube.com/@CANAL" target="_blank" rel="noopener">YouTube</a> -->
+    <!-- Presets = servicios (array SRV del script). Los botones abren WhatsApp con el mensaje ya escrito (WA_NUM). -->
+    <div class="pick reveal">
+      <div class="panel"><div class="ph"><b>PRESETS DE EXPORTACIÓN</b><span class="mono">tu proyecto</span></div>
+        <div class="pre" id="pre" role="group" aria-label="Qué quieres hacer"></div>
       </div>
+      <aside class="panel insp" aria-label="Detalle del servicio elegido"><div class="ph"><b>INSPECTOR</b><span class="mono" id="inN">sin elegir</span></div>
+        <div class="pc">
+          <p class="inh" id="inH" aria-live="polite">Toca un servicio para ver qué incluye y cuánto tarda.</p>
+          <ul class="inc" id="inc" hidden></ul>
+          <div class="imeta" id="inE" hidden><span>Entrega típica</span><span id="inEv"></span></div>
+          <label class="iname">Tu nombre (opcional)<input id="cName" autocomplete="name" placeholder="Ej.: María Pérez"></label>
+          <button class="cta wsp" id="cProp" type="button">Pedir propuesta por WhatsApp</button>
+          <button class="cta ghost" id="cPrec" type="button">Pedir precios</button>
+          <p class="done" id="done" role="status">Listo. Se abrió WhatsApp con tu mensaje: solo dale enviar.</p>
+          <div class="me"><img src="assets/fotos/retrato.jpg" alt="" loading="lazy"><span>Te respondo yo, Ronald, en menos de 24 horas.</span></div>
+        </div>
+      </aside>
+      <div class="pbar" id="pbar"><span><b id="pbN"></b><span>Te respondo en menos de 24 h</span></span><button class="cta wsp" id="pbProp" type="button">Pedir propuesta</button></div>
+    </div>
+    <div class="destrow reveal">
+      <a class="panel ig" href="https://instagram.com/guzzmandro" target="_blank" rel="noopener">
+        <span class="igav"><img src="assets/fotos/retrato.jpg" alt="" loading="lazy"></span>
+        <span class="igt"><span class="mono">Instagram</span><b>@guzzmandro</b><span>Rodajes, detrás de cámara y trabajos recientes.</span></span>
+        <span class="igb">Ver perfil</span>
+      </a>
+      <div class="panel wa">
+        <span class="mono">Red de colaboradores</span>
+        <h3>¿Quieres trabajar conmigo?</h3>
+        <p>Estoy armando una red de creativos para delegar proyectos. Si eres de alguno de estos oficios, elige el tuyo y mándame tu portafolio.</p>
+        <div class="roles" id="roles">
+          <button type="button">Camarógrafo</button><button type="button">Piloto de drone</button><button type="button">Editor</button>
+          <button type="button">Colorista</button><button type="button">Sonidista</button><button type="button">Motion graphics</button>
+        </div>
+        <a class="cta" id="unirme" href="#" target="_blank" rel="noopener">Unirme a la red</a>
+      </div>
+      <!-- Ocultos por ahora:
+      <a href="https://vimeo.com/USUARIO" target="_blank" rel="noopener">Vimeo</a>
+      <a href="https://youtube.com/@CANAL" target="_blank" rel="noopener">YouTube</a> -->
     </div>
   </div>
 </section>
@@ -975,6 +970,8 @@ function show(i){cur=i;const w=WORKS[i],img=`assets/trabajos/${w.f}.jpg`;$('.edi
   $('#vname').textContent=w.yt?'youtube · '+w.f:w.f+'.mp4';
   $$('.seg[data-i]').forEach(s=>s.classList.toggle('act',+s.dataset.i===i));
   $$('.seg.v1').forEach(s=>s.setAttribute('aria-pressed',+s.dataset.i===i));
+  // Si el foco está en un clip, pasa al clip activo (J/L y Anterior/Siguiente no dejan el foco atrás)
+  if(document.activeElement.matches('.seg.v1'))$(`.seg.v1[data-i="${i}"]`).focus({preventScroll:true});
   const extra=(w.client?`<div class="row"><span>Cliente</span><span>${w.client}</span></div>`:'')+(w.year?`<div class="row"><span>Año</span><span>${w.year}</span></div>`:'');
   $('#insp').innerHTML=`<h3>${w.t}</h3><p>${w.d}</p><div class="row"><span>Formato</span><span>${w.s}</span></div><div class="row"><span>Duración</span><span>${fmtDur(w.dur)}</span></div><div class="row"><span>Aspecto</span><span>${w.vert?'9:16 vertical':'16:9 horizontal'}</span></div>${extra}<div class="roles">${(w.roles||[]).map(r=>`<span>${r}</span>`).join('')}</div><button class="cta" id="watch"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Ver video completo</button>`;
   $('#watch').onclick=()=>openVideo(w.f,w.vert)}
@@ -1153,43 +1150,46 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   io.unobserve(e.target)}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
 
-/* ---------- Formulario: barra de render (demo) ---------- */
+/* ---------- Contacto ---------- */
 const WA_NUM="593979864314";
-$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').trim();
-  const lines=[`Hola Ronald, soy ${g('nombre')}${g('empresa')?` (${g('empresa')})`:''}. Quiero una propuesta para este proyecto:`,`Formato: ${g('formato')}${g('formato')==='Página web, app o herramienta'?'':' · '+g('duracion')}`];
-  if(g('entrega'))lines.push(`Entrega estimada: ${g('entrega')}`);lines.push(`Presupuesto: ${g('presupuesto')}`);if(g('mensaje'))lines.push('',g('mensaje'));
-  $('#done').style.display='block';
-  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener')};
-
-/* Calendario: fecha de entrega estimada (un solo día) */
-(()=>{const F=$('#form'),G=$('#calG'),hoy=new Date();hoy.setHours(0,0,0,0);
-  const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-  let ent=null,vis=new Date(hoy.getFullYear(),hoy.getMonth(),1);
-  function draw(){const y=vis.getFullYear(),m=vis.getMonth();{const t=vis.toLocaleDateString('es-EC',{month:'long'});$('#calMes').textContent=t[0].toUpperCase()+t.slice(1)+' '+y}
-    $('#calPrev').disabled=y===hoy.getFullYear()&&m===hoy.getMonth();
-    const off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
-    let h=['L','M','M','J','V','S','D'].map(x=>`<span class="dw">${x}</span>`).join('')+'<span></span>'.repeat(off);
-    for(let i=1;i<=n;i++){const d=new Date(y,m,i),k=iso(d);
-      h+=`<button type="button" data-d="${k}" class="${k===iso(hoy)?'hoy':''} ${k===ent?'ent':''}" ${d<hoy?'disabled':''} aria-pressed="${k===ent}" aria-label="${i} de ${MES[m]}">${i}</button>`}
-    G.innerHTML=h}
-  G.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.d;ent=ent===k?null:k;
-    const d=ent&&new Date(ent+'T00:00');F.entrega.value=ent?`${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`:'';
-    $('#calR').textContent=ent?`Entrega estimada: ${d.toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'})}`:'Toca un día. Si aún no la tienes, déjalo en blanco.';
-    F.dispatchEvent(new Event('change'));draw()};
-  $('#calPrev').onclick=()=>{vis=new Date(vis.getFullYear(),vis.getMonth()-1,1);draw()};
-  $('#calNext').onclick=()=>{vis=new Date(vis.getFullYear(),vis.getMonth()+1,1);draw()};
-  draw()})();
-
-/* Cola de render: resume el proyecto mientras lo llenan */
-(()=>{const F=$('#form');
-  const up=()=>{const f=new FormData(F),g=k=>(f.get(k)||'').trim();
-    const t=g('empresa')||g('nombre');$('#rqt').textContent=t?`Proyecto de ${t}`:'Tu proyecto';
-    const d=[g('formato')];if(g('formato')!=='Página web, app o herramienta')d.push(g('duracion'));if(g('entrega'))d.push('entrega '+g('entrega'));if(g('presupuesto')!=='Por definir')d.push(g('presupuesto'));
-    $('#rqd').textContent=d.join(' · ');
-    const pts=[g('nombre'),g('entrega'),g('presupuesto')!=='Por definir',g('mensaje').length>15].filter(Boolean).length,pc=Math.round(20+pts*20);
-    $('#rqp').textContent=pc===100?'listo para exportar':pc+'%';$('#rqbar').style.width=pc+'%'};
-  F.addEventListener('input',up);F.addEventListener('change',up);up()})();
+/* Contacto · presets: cada servicio con lo que incluye y su entrega típica. Sin precios en la web: se piden por WhatsApp.
+   img = miniatura en assets/contacto/ (tomas que no se usan en otra sección); v = vertical 9:16; ico = ilustración de SRV_ICO cuando no hay toma. */
+const SRV_ICO={
+ // mini línea de tiempo: dos pistas de video, una de audio y el cabezal
+ post:`<svg viewBox="0 0 96 54"><rect x="8" y="11" width="30" height="8" rx="1" fill="#4d6788"/><rect x="40" y="11" width="22" height="8" rx="1" fill="#4d6788"/><rect x="64" y="11" width="24" height="8" rx="1" fill="#4d6788"/><rect x="20" y="22" width="26" height="7" rx="1" fill="#86677f"/><rect x="58" y="22" width="18" height="7" rx="1" fill="#86677f"/><rect x="8" y="33" width="80" height="10" rx="1" fill="#25402f"/><path d="M10 38h2v-3h2v6h2v-4h2v2h2v-5h2v7h2v-4h2v3h2v-6h2v8h2v-5h2v3h2v-4h2v6h2v-3h2v2h2v-5h2v7h2v-4h2v3h2v-6h2v5h2v-3h2v4h2v-2h2v3h2v-5h2v6h2v-4h2v2h2v-3h2v5h2v-4h2" stroke="#4f8a6f" stroke-width="1.2" fill="none"/><path d="M50 6v42" stroke="#e0483a" stroke-width="1.5"/><path d="M47 5h6l-3 4z" fill="#e0483a"/></svg>`,
+ // ventana de navegador con un celular al lado
+ web:`<svg viewBox="0 0 96 54"><rect x="10" y="8" width="58" height="38" rx="2" fill="#141413" stroke="#8b8880"/><path d="M10 15h58" stroke="#8b8880"/><circle cx="15" cy="11.5" r="1.3" fill="#e0483a"/><circle cx="19.5" cy="11.5" r="1.3" fill="#d9a23b"/><circle cx="24" cy="11.5" r="1.3" fill="#4f8a6f"/><rect x="15" y="20" width="26" height="4" fill="#ebe8e1"/><rect x="15" y="27" width="34" height="2" fill="#5a5853"/><rect x="15" y="31" width="30" height="2" fill="#5a5853"/><rect x="15" y="37" width="14" height="4" fill="#d9a23b"/><rect x="66" y="18" width="20" height="32" rx="3" fill="#1f1f1d" stroke="#d9a23b"/><rect x="69" y="23" width="14" height="9" fill="#4d6788"/><rect x="69" y="35" width="10" height="2" fill="#5a5853"/><rect x="69" y="39" width="12" height="2" fill="#5a5853"/></svg>`,
+ // claqueta
+ otra:`<svg viewBox="0 0 96 54"><g transform="rotate(-12 31 20)"><rect x="30" y="13" width="38" height="7" fill="#ebe8e1"/><path d="M34 13l5 7h4l-5-7zM44 13l5 7h4l-5-7zM54 13l5 7h4l-5-7z" fill="#141413"/></g><rect x="30" y="21" width="38" height="25" rx="1" fill="#141413" stroke="#ebe8e1"/><path d="M30 26h38" stroke="#ebe8e1"/><path d="M34 32h14M34 37h22M34 42h10" stroke="#5a5853" stroke-width="2"/><path d="M57 36h8M61 32v8" stroke="#d9a23b" stroke-width="2"/></svg>`};
+const SRV=[
+ {n:"Video corporativo",s:"16:9 · 1 a 3 min · 1 jornada",img:"corporativo",e:"7 a 10 días",inc:["1 jornada de rodaje con entrevistas","Tomas de apoyo","Edición, color y mezcla","Música"]},
+ {n:"Reel para redes",s:"9:16 · hasta 60 s · media jornada",img:"reel",v:true,e:"5 a 7 días",inc:["Media jornada de rodaje","1 video vertical de hasta 60 s","Edición, color y música","Listo para Instagram y TikTok"]},
+ {n:"Tomas de drone",s:"4K · media jornada de vuelo",img:"drone",e:"3 a 5 días",inc:["Media jornada de vuelo en 4K","Los clips elegidos con color","Entrega en archivos para tu editor"]},
+ {n:"Reportaje o documental",s:"16:9 · varias jornadas · guion",img:"documental",e:"Según el proyecto",inc:["Guion y preproducción","Varias jornadas de rodaje","Edición, color y mezcla"]},
+ {n:"Entrevista o podcast",s:"2 cámaras · audio · mezcla",img:"entrevista",e:"5 a 7 días",inc:["2 cámaras","Audio con micrófonos dedicados","Edición y mezcla"]},
+ {n:"Editar mi material",s:"edición · color · mezcla",ico:"post",e:"3 a 7 días",inc:["Edición de tu material","Color y mezcla","Versiones para redes si las necesitas"]},
+ {n:"Página web o app",s:"hecha a tu medida",ico:"web",e:"Según el proyecto",inc:["Diseño propio, no una plantilla","Funciona bien en el celular","Te ayudo a publicarla"]},
+ {n:"Otra cosa",s:"cuéntame tu idea",ico:"otra",e:"Lo vemos juntos",inc:["Cuéntame qué tienes en mente","Te digo si puedo hacerlo y cómo"]}];
+(()=>{let sel=-1;const OTRO=SRV.length-1;
+  $('#pre').innerHTML=SRV.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="pth${x.v?' v':''}${x.ico?' g':''}"${x.img?` style="background-image:url(assets/contacto/${x.img}.jpg)"`:''} aria-hidden="true">${x.ico?SRV_ICO[x.ico]:''}</span><span class="pnm"><b>${x.n}</b><span>${x.s}</span></span></button>`).join('');
+  const lc=s=>s[0].toLowerCase()+s.slice(1);
+  function pick(i){sel=i;const x=SRV[i];
+    $$('#pre button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+    $('#inN').textContent=x.n;$('#inH').textContent='Esto incluye:';
+    $('#inc').innerHTML=x.inc.map(t=>`<li>${t}</li>`).join('');$('#inc').hidden=false;
+    $('#inEv').textContent=x.e;$('#inE').hidden=false;
+    $('#cPrec').textContent=i===OTRO?'Pedir precios':`Pedir precios de ${lc(x.n)}`;
+    $('#pbN').textContent=x.n;$('#pbar').classList.add('on');$('#done').classList.remove('on')}
+  const hola=()=>{const n=$('#cName').value.trim();return `Hola Ronald${n?`, soy ${n}`:''}.`};
+  const send=t=>{$('#done').classList.add('on');window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`,'_blank','noopener')};
+  const prop=()=>send(`${hola()} ${sel<0?'Quiero una propuesta para un proyecto.':sel===OTRO?'Tengo una idea para un proyecto y quiero contártela.':`Quiero una propuesta para: ${lc(SRV[sel].n)}.`}`);
+  $('#pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+  $('#cProp').onclick=prop;$('#pbProp').onclick=prop;
+  // En el celular la barra fija se esconde cuando los botones del inspector ya están en pantalla
+  new IntersectionObserver(es=>es.forEach(e=>$('#pbar').classList.toggle('near',e.isIntersecting))).observe($('#cProp'));
+  $('#cPrec').onclick=()=>send(`${hola()} ${sel<0||sel===OTRO?'¿Me pasas tus precios?':`¿Me pasas precios de ${lc(SRV[sel].n)}?`}`);
+  // "Cotizar un proyecto digital" (sección Sobre mí): deja elegido "Página web o app"
+  $('#digCta').addEventListener('click',()=>pick(SRV.findIndex(x=>x.ico==='web')))})();
 
 /* Red de colaboradores: mensaje según el oficio elegido */
 (()=>{const bs=[...$$('#roles button')],a=$('#unirme');
@@ -1197,12 +1197,6 @@ $('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(
     const oficio=r.length?r.join(', ').replace(/, ([^,]*)$/,' y $1'):'creativo audiovisual';
     a.href=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Hola Ronald, vi tu portafolio. Soy ${oficio} y me gustaría ser parte de tu red de colaboradores. Te comparto mi trabajo: `)}`};
   bs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));up()});up()})();
-
-/* Proyecto digital: lleva al formulario con el formato ya elegido */
-(()=>{const F=$('#form'),dig=()=>F.formato.value==='Página web, app o herramienta';
-  const sync=()=>{F.duracion.disabled=dig();F.duracion.closest('label').style.opacity=dig()?.4:''};
-  F.formato.addEventListener('change',sync);
-  $('#digCta').addEventListener('click',()=>{F.formato.value='Página web, app o herramienta';sync();F.dispatchEvent(new Event('change'))})})();
 
 /* ---------- Inicio ---------- */
 show(0);
