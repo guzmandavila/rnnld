@@ -72,7 +72,7 @@
 <meta name="twitter:image" content="https://guzmandavila.github.io/rnnld/assets/og-portada.jpg">
 
 <style>
-  :root{--bg:#0f0f0e;--p:#171716;--p2:#1f1f1d;--line:#2d2c29;--tx:#ebe8e1;--mut:#8b8880;--soft:#bbb7ae;
+  :root{--bg:#0f0f0e;--p:#171716;--p2:#1f1f1d;--line:#2d2c29;--tx:#ebe8e1;--mut:#a8a49b;--soft:#cac6bd;
     --hi:#d9a23b;--v1:#4d6788;--v2:#86677f;--a1:#4f8a6f;--a2:#d9a23b;--rec:#e0483a;
     --mono:ui-monospace,"SF Mono",Menlo,monospace;--sans:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
     --navh:52px;--tlh:34px}
@@ -111,6 +111,9 @@
   .shead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px;flex-wrap:wrap}
   .shead h2{font-size:clamp(28px,4.2vw,48px);line-height:1.02;letter-spacing:-.02em;margin-top:8px}
   .shead p{max-width:46ch;color:var(--mut)}
+  #contacto .shead .lead{color:var(--soft);font-size:17px;max-width:40ch}
+  #contacto .shead .lead b{display:block;color:var(--tx);font-size:22px;font-weight:600;margin-bottom:4px}
+  @media (max-width:640px){#contacto .shead .lead{font-size:16px}#contacto .shead .lead b{font-size:20px}}
   .mk{box-shadow:inset 0 -.14em 0 var(--hi)}
 
   /* ---------- 1. HERO = visor ---------- */
@@ -172,7 +175,7 @@
   .clip .th .ab{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:3px}
   .clip .th .n{text-shadow:0 1px 2px rgba(0,0,0,.7)}
   .clip .th .d{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:3px}
-  .clip .th .n{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:10px;opacity:.7}
+  .clip .th .n{position:absolute;left:8px;top:8px;font-family:var(--mono);font-size:10px;opacity:.9}
   .clip h3{font-size:17px;padding:14px 16px 4px}
   .clip p{padding:0 16px 16px;color:var(--mut);font-size:14px}
 
@@ -313,7 +316,7 @@
   .nodes,.phases{display:grid;grid-template-columns:repeat(7,1fr);column-gap:30px;row-gap:26px}
   @media (max-width:1100px){.nodes{grid-template-columns:repeat(4,1fr)}.node:nth-child(4) .wire{display:none}.phases{display:none}}
   @media (max-width:640px){.nodes{grid-template-columns:1fr 1fr;column-gap:22px}.node:nth-child(4) .wire{display:block}.node:nth-child(2n) .wire{display:none}.node .wire{width:22px}}
-  .node{position:relative;background:var(--p);border:1px solid var(--line);border-radius:2px;cursor:pointer;transition:border-color .25s,opacity .25s;opacity:.55;text-align:left;padding:0;color:inherit}
+  .node{position:relative;background:var(--p);border:1px solid var(--line);border-radius:2px;cursor:pointer;transition:border-color .25s,opacity .25s;opacity:.72;text-align:left;padding:0;color:inherit}
   .node:hover{opacity:.85}
   .node.past{opacity:.85}
   .node.on{opacity:1;border-color:var(--hi);box-shadow:0 0 0 1px var(--hi)}
@@ -348,7 +351,7 @@
   .tk:hover video,.tk.play video{filter:none}
   .tk .tl{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:8px;padding:16px 9px 7px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:12px;color:#ebe8e1}
   .tk .tl i{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--soft);white-space:nowrap}
-  .tk .tn{position:absolute;top:7px;left:9px;font-family:var(--mono);font-size:10px;color:rgba(235,232,225,.75);text-shadow:0 1px 2px #000}
+  .tk .tn{position:absolute;top:7px;left:9px;font-family:var(--mono);font-size:10px;color:rgba(235,232,225,.92);text-shadow:0 1px 2px #000}
   .tk .pr{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--hi)}
   .tk.play{outline:1px solid var(--hi);outline-offset:-1px;z-index:1}
   .tk:focus-visible{outline:2px solid var(--hi);outline-offset:-2px;z-index:1}
@@ -479,7 +482,7 @@
   .navtl{position:fixed;inset:auto 0 0 0;height:var(--tlh);z-index:60;background:rgba(27,28,31,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;align-items:center}
   .navtl .lab{width:56px;flex:0 0 56px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--mut)}
   .navtl .lane{flex:1;display:flex;gap:2px;height:22px;position:relative}
-  .navtl .lane a{border-radius:3px;font-size:10px;font-weight:600;padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.6;transition:opacity .2s;min-width:0}
+  .navtl .lane a{border-radius:3px;font-size:10px;font-weight:600;padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.75;transition:opacity .2s;min-width:0}
   .navtl .lane a:hover,.navtl .lane a.on{opacity:1}
   .navtl .nh{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--rec);pointer-events:none;left:0}
   .navtl .tc{width:120px;text-align:center;font-size:12px;margin:0}
@@ -680,7 +683,7 @@
   <div class="wrap">
     <div class="shead reveal">
       <div><span class="mono">Color · Audio</span><h2>Color y sonido</h2></div>
-      <p>Colaboraciones como colorista en cine documental y, abajo, un visor para comparar el material plano con mi etalonaje final, con imágenes de mis rodajes.</p>
+      <p>Hago el color de documentales de otros directores y de mis propios rodajes. Abajo puedes mover la línea para ver una toma antes y después del color, y escuchar cómo dejo el audio de una entrevista.</p>
     </div>
     <!-- Colaboraciones: se generan desde COLLABS en el script. La primera sale destacada. -->
     <div class="panel collab reveal"><div class="ph"><b>COLABORACIONES · COLOR PARA CINE</b><span class="mono" id="colN"></span></div>
@@ -808,15 +811,15 @@
 <section id="contacto" data-label="Contacto" data-color="#a5473b">
   <div class="wrap">
     <div class="shead reveal">
-      <div><span class="mono">Exportar · nuevo proyecto</span><h2>Contacto</h2></div>
-      <p>Elige qué quieres hacer: te digo qué incluye y cuánto tarda. Los precios te los paso por WhatsApp, según tu proyecto.</p>
+      <div><span class="mono">Servicios · cotiza tu proyecto</span><h2>Contacto</h2></div>
+      <p class="lead"><b>¿Qué necesitas?</b>Elige un servicio, mira qué incluye y cuánto tarda, y pídeme una propuesta por WhatsApp. Los precios te los paso según tu proyecto.</p>
     </div>
-    <!-- Presets = servicios (array SRV del script). Los botones abren WhatsApp con el mensaje ya escrito (WA_NUM). -->
+    <!-- Lista de servicios (array SRV del script). Los botones abren WhatsApp con el mensaje ya escrito (WA_NUM). -->
     <div class="pick reveal">
-      <div class="panel"><div class="ph"><b>PRESETS DE EXPORTACIÓN</b><span class="mono">tu proyecto</span></div>
-        <div class="pre" id="pre" role="group" aria-label="Qué quieres hacer"></div>
+      <div class="panel"><div class="ph"><b>1 · ELIGE UN SERVICIO</b><span class="mono">8 servicios</span></div>
+        <div class="pre" id="pre" role="group" aria-label="Elige un servicio"></div>
       </div>
-      <aside class="panel insp" aria-label="Detalle del servicio elegido"><div class="ph"><b>INSPECTOR</b><span class="mono" id="inN">sin elegir</span></div>
+      <aside class="panel insp" aria-label="Tu consulta"><div class="ph"><b>2 · PIDE TU PROPUESTA</b><span class="mono" id="inN">sin elegir</span></div>
         <div class="pc">
           <p class="inh" id="inH" aria-live="polite">Toca un servicio para ver qué incluye y cuánto tarda.</p>
           <ul class="inc" id="inc" hidden></ul>
