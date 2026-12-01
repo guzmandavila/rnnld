@@ -6,6 +6,21 @@
 <title>Producción audiovisual y drone en Guayaquil · RNNLD — Ronald Guzmán Dávila</title>
 <meta name="description" content="Realizador audiovisual en Guayaquil, Ecuador: grabación, tomas con drone, edición, colorización y mezcla de audio. Reportajes, documentales, reels y entrevistas.">
 <link rel="canonical" href="https://guzmandavila.github.io/rnnld/">
+<link rel="alternate" hreflang="es" href="https://guzmandavila.github.io/rnnld/">
+<link rel="alternate" hreflang="en" href="https://guzmandavila.github.io/rnnld/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://guzmandavila.github.io/rnnld/">
+<script>
+/* Idioma: ?lang=es|en (y se recuerda) > elección guardada > idioma del navegador. Español si el navegador está en español,
+   inglés si está en inglés o en otro idioma. Los buscadores ven siempre el español salvo con ?lang=en. */
+(function(){var L='es',d=document.documentElement;try{var q=new URLSearchParams(location.search).get('lang');
+  if(q==='es'||q==='en'){localStorage.setItem('rnnld-lang',q);L=q}
+  else{var s=localStorage.getItem('rnnld-lang');
+    if(s==='es'||s==='en')L=s;
+    else if(!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)){
+      var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];L='en';
+      for(var i=0;i<ls.length;i++){var b=String(ls[i]).slice(0,2).toLowerCase();if(b==='es'){L='es';break}if(b==='en')break}}}}catch(e){}
+  window.LANG=L;d.lang=L;if(L==='en'){d.classList.add('i18n');setTimeout(function(){d.classList.remove('i18n')},2500)}})();
+</script>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Ronald Guzmán Dávila">
 <meta name="google-site-verification" content="iiGmEtND5Bgt-xEOSmb2sD8xWu1hF9ZKGpP23l48VaE">
@@ -27,7 +42,7 @@
       "areaServed": [{"@type": "City", "name": "Guayaquil"}, {"@type": "Country", "name": "Ecuador"}],
       "founder": {"@id": "https://guzmandavila.github.io/rnnld/#ronald"},
       "sameAs": ["https://instagram.com/guzzmandro"],
-      "knowsLanguage": "es",
+      "knowsLanguage": ["es", "en"],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Servicios audiovisuales",
@@ -100,6 +115,12 @@
   .cta.ghost{background:transparent;color:var(--tx);border:1px solid var(--soft)}
   .cta.ghost:hover{background:rgba(255,255,255,.06)}
   .burger{display:none;background:none;border:0;font-size:22px;cursor:pointer}
+  /* Selector de idioma ES / EN */
+  html.i18n body{visibility:hidden}
+  .lang{display:flex;gap:2px;background:var(--bg);padding:3px;border-radius:2px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+  .lang a{padding:5px 8px;border-radius:2px;color:var(--mut);transition:color .2s,background .2s}
+  .lang a:hover{color:var(--tx)}
+  .lang a[aria-current]{background:var(--p2);color:var(--tx)}
 
   /* ---------- Paneles ---------- */
   .panel{background:var(--p);border:1px solid var(--line);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -269,14 +290,14 @@
   .cft .ivplay{opacity:.95}
   .cft i{position:absolute;left:8px;bottom:8px;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.06em;background:rgba(0,0,0,.65);color:#fff;padding:3px 7px;border-radius:2px}
   .cf .cta{margin-top:12px;width:100%;justify-content:center}
-  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 18px 18px;border-top:1px solid var(--line)}
-  .cgrid button{text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
-  .cgrid .pp{aspect-ratio:2/3;background:#000 center/cover;border:1px solid var(--line);transition:border-color .2s}
-  .cgrid button:hover .pp,.cgrid button.on .pp{border-color:var(--hi)}
   .cft.soon{cursor:default;display:grid;place-items:center;overflow:hidden}
   .cft.soon:hover{border-color:var(--line)}
   .cft.soon::before{content:"";position:absolute;inset:-24px;background:var(--img) center 30%/cover;filter:blur(14px) brightness(.32)}
   .cft.soon span{position:relative;z-index:1;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--soft);line-height:1.7}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px 18px 18px;border-top:1px solid var(--line)}
+  .cgrid button{text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+  .cgrid .pp{aspect-ratio:2/3;background:#000 center/cover;border:1px solid var(--line);transition:border-color .2s}
+  .cgrid button:hover .pp,.cgrid button.on .pp{border-color:var(--hi)}
   .cgrid b{display:block;font-size:13px;margin-top:6px}.cgrid span{font-size:11px;color:var(--mut)}
   @media (max-width:1000px){.vw{grid-template-columns:1fr}.vw .scenes{height:auto;min-height:0;border-left:0;border-top:1px solid var(--line)}
     .cf{grid-template-columns:150px 1fr}.cf>.cfv{grid-column:1/-1}}
@@ -554,6 +575,7 @@
     .tabs a{padding:12px}
     .burger{display:block}
     .top .cta{display:none}
+    .lang{margin-left:auto}.lang a{padding:9px 10px}
     .bin{grid-template-columns:1fr 1fr}
     .edit,.two,.audio,.about,.contact,.fx{grid-template-columns:1fr}
     .proc .lane{flex-direction:column}
@@ -590,20 +612,21 @@
   <div class="wrap">
     <a href="#inicio" class="brand"><i></i>RNNLD <span class="mono">/ portafolio_2026</span></a>
     <nav class="tabs" id="tabs">
-      <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a>
-      <a href="#color">Color y audio</a><a href="#proceso">Proceso</a><a href="#sobre">Sobre mí</a><a href="#contacto">Contacto</a>
+      <a href="#inicio" data-en="Home">Inicio</a><a href="#servicios" data-en="Services">Servicios</a><a href="#trabajos" data-en="Work">Trabajos</a>
+      <a href="#color" data-en="Color &amp; audio">Color y audio</a><a href="#proceso" data-en="Process">Proceso</a><a href="#sobre" data-en="About">Sobre mí</a><a href="#contacto" data-en="Contact">Contacto</a>
     </nav>
     <a href="#contacto" class="cta">Cotizar proyecto</a>
-    <button class="burger" aria-label="Menú" id="burger" aria-expanded="false" aria-controls="tabs">☰</button>
+    <div class="lang" role="group" aria-label="Idioma · Language"><a href="?lang=es" hreflang="es" lang="es" title="Español">ES</a><a href="?lang=en" hreflang="en" lang="en" title="English">EN</a></div>
+    <button class="burger" aria-label="Menú" data-en-aria="Menu" id="burger" aria-expanded="false" aria-controls="tabs">☰</button>
   </div>
 </header>
 
 <main>
 <!-- ================= 1. INICIO ================= -->
-<section id="inicio" class="hero" data-label="Inicio" data-color="#5b6f8a">
+<section id="inicio" class="hero" data-label="Inicio" data-en-label="Home" data-color="#5b6f8a">
   <div class="wrap">
     <div class="panel">
-      <div class="ph"><b>VISOR · PROGRAMA</b><span class="mono">showreel_2026.mov</span></div>
+      <div class="ph"><b data-en="VIEWER · PROGRAM">VISOR · PROGRAMA</b><span class="mono">showreel_2026.mov</span></div>
       <div class="viewer">
         <video id="fondo" poster="assets/fondo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
         <script>(function(){var v=document.getElementById("fondo");if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");return}v.src=innerWidth<700?"assets/fondo-movil.mp4":"assets/fondo.mp4"})()</script>
@@ -613,17 +636,17 @@
         <div class="osd otr mono">ISO 800 · 1/50 · f2.8</div>
         <div class="osd obr mono" id="heroTc">00:00:00:00</div>
         <div class="hero-c">
-          <p class="mono eyebrow">Realizador audiovisual · Drone · Postproducción</p>
-          <h1 style="margin-top:14px">Grabo, vuelo, edito, coloreo y <span class="mk">mezclo</span>.</h1>
-          <p class="sub">Reportajes, documentales, reels y entrevistas desde Guayaquil, del rodaje a la exportación final.</p>
+          <p class="mono eyebrow" data-en="Filmmaker · Drone · Post-production">Realizador audiovisual · Drone · Postproducción</p>
+          <h1 style="margin-top:14px" data-en="I shoot, fly, edit, grade and <span class='mk'>mix</span>.">Grabo, vuelo, edito, coloreo y <span class="mk">mezclo</span>.</h1>
+          <p class="sub" data-en="News features, documentaries, reels and interviews from Guayaquil, Ecuador, from the shoot to the final export.">Reportajes, documentales, reels y entrevistas desde Guayaquil, del rodaje a la exportación final.</p>
           <div class="row-btn">
-            <button class="cta" data-video="reel">Ver showreel · 1:43</button>
-            <a href="#trabajos" class="cta ghost">Ver trabajos</a>
+            <button class="cta" data-video="reel" data-en="Watch showreel · 1:43">Ver showreel · 1:43</button>
+            <a href="#trabajos" class="cta ghost" data-en="See my work">Ver trabajos</a>
           </div>
         </div>
       </div>
       <div class="transport">
-        <button class="b" data-video="reel" title="Reproducir showreel" aria-label="Reproducir showreel"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
+        <button class="b" data-video="reel" title="Reproducir showreel" aria-label="Reproducir showreel" data-en-title="Play showreel" data-en-aria="Play showreel"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button>
         <span class="mono">Showreel 2026 · Guayaquil, Ecuador</span>
         <span class="tc">1:43 · SHOWREEL</span>
       </div>
@@ -632,39 +655,39 @@
 </section>
 
 <!-- ================= 2. SERVICIOS ================= -->
-<section id="servicios" data-label="Servicios" data-color="#8c6c4c">
+<section id="servicios" data-label="Servicios" data-en-label="Services" data-color="#8c6c4c">
   <div class="wrap">
     <div class="shead reveal">
-      <div><span class="mono">Bin · 6 clips</span><h2>Servicios</h2></div>
-      <p>Puedes contratar el proceso completo o solo una parte: el rodaje, el drone, la edición, el color o el audio.</p>
+      <div><span class="mono">Bin · 6 clips</span><h2 data-en="Services">Servicios</h2></div>
+      <p data-en="Hire me for the whole process or just one part: the shoot, the drone, the edit, the color or the audio.">Puedes contratar el proceso completo o solo una parte: el rodaje, el drone, la edición, el color o el audio.</p>
     </div>
     <div class="bin reveal" id="bin"></div>
   </div>
 </section>
 
 <!-- ================= 3. TRABAJOS ================= -->
-<section id="trabajos" data-label="Trabajos" data-color="#4c7a76">
+<section id="trabajos" data-label="Trabajos" data-en-label="Work" data-color="#4c7a76">
   <div class="wrap">
     <div class="shead reveal">
-      <div><span class="mono">Línea de tiempo · trabajos</span><h2>Trabajos</h2></div>
+      <div><span class="mono" data-en="Timeline · work">Línea de tiempo · trabajos</span><h2 data-en="Work">Trabajos</h2></div>
       <div class="filters" id="filters">
-        <button class="on" data-f="all" aria-pressed="true">Todo</button><button data-f="reel" aria-pressed="false">Reels</button><button data-f="entrevista" aria-pressed="false">Entrevistas</button>
-        <button data-f="bts" aria-pressed="false">Detrás de cámara</button><button data-f="corporativo" aria-pressed="false">Corporativo</button><button data-f="documental" aria-pressed="false">Documentales y reportajes</button><button data-f="industrial" aria-pressed="false">Procesos industriales</button><button data-f="musica" aria-pressed="false">Música en vivo</button>
+        <button class="on" data-f="all" data-en="All" aria-pressed="true">Todo</button><button data-f="reel" aria-pressed="false">Reels</button><button data-f="entrevista" data-en="Interviews" aria-pressed="false">Entrevistas</button>
+        <button data-f="bts" data-en="Behind the scenes" aria-pressed="false">Detrás de cámara</button><button data-f="corporativo" data-en="Corporate" aria-pressed="false">Corporativo</button><button data-f="documental" data-en="Documentaries &amp; features" aria-pressed="false">Documentales y reportajes</button><button data-f="industrial" data-en="Industrial processes" aria-pressed="false">Procesos industriales</button><button data-f="musica" data-en="Live music" aria-pressed="false">Música en vivo</button>
       </div>
     </div>
     <div class="edit reveal">
       <div class="panel">
-        <div class="ph"><b>VISOR</b><span class="mono" id="vname">—</span></div>
+        <div class="ph"><b data-en="VIEWER">VISOR</b><span class="mono" id="vname">—</span></div>
         <div class="screen" id="screen"><div class="img" id="vimg"></div><img id="vposter" alt=""><div class="bigplay"></div><div class="ttl"><h3 id="vt"></h3><p id="vs"></p></div></div>
         <div class="transport">
-          <button class="b" id="prev" title="Anterior (J)" aria-label="Anterior"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 4.5h2.5v15H5zM19.5 4.5v15L8.5 12z" fill="currentColor"/></svg></button><button class="b" id="play" title="Reproducir (K)" aria-label="Reproducir"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button><button class="b" id="next" title="Siguiente (L)" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M16.5 4.5H19v15h-2.5zM4.5 4.5v15L15.5 12z" fill="currentColor"/></svg></button>
-          <span class="mono keys"><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> como en tu editor · clic en un clip</span>
+          <button class="b" id="prev" title="Anterior (J)" aria-label="Anterior" data-en-title="Previous (J)" data-en-aria="Previous"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 4.5h2.5v15H5zM19.5 4.5v15L8.5 12z" fill="currentColor"/></svg></button><button class="b" id="play" title="Reproducir (K)" aria-label="Reproducir" data-en-title="Play (K)" data-en-aria="Play"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></button><button class="b" id="next" title="Siguiente (L)" aria-label="Siguiente" data-en-title="Next (L)" data-en-aria="Next"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M16.5 4.5H19v15h-2.5zM4.5 4.5v15L15.5 12z" fill="currentColor"/></svg></button>
+          <span class="mono keys" data-en="<kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> like in your editor · click a clip"><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> como en tu editor · clic en un clip</span>
           <span class="tc" id="tcode">00:00:00:00</span>
         </div>
       </div>
-      <div class="panel insp"><div class="ph"><b>INSPECTOR · PROYECTO</b></div><div class="pc" id="insp"></div></div>
+      <div class="panel insp"><div class="ph"><b data-en="INSPECTOR · PROJECT">INSPECTOR · PROYECTO</b></div><div class="pc" id="insp"></div></div>
       <div class="panel tlp">
-        <div class="ph"><b>SECUENCIA · PORTAFOLIO</b><span class="mono" id="count">15 proyectos · 23.976 fps</span></div>
+        <div class="ph"><b data-en="SEQUENCE · PORTFOLIO">SECUENCIA · PORTAFOLIO</b><span class="mono" id="count" data-en="15 projects · 23.976 fps">15 proyectos · 23.976 fps</span></div>
         <div class="tl" id="tl">
           <div class="ruler" id="ruler"></div>
           <div class="track"><div class="lab">V2</div><div class="lane" id="lv2"></div></div>
@@ -676,50 +699,50 @@
       </div>
     </div>
     <div class="panel reveal broll">
-      <div class="ph"><b>BIN · TOMAS SUELTAS</b><span class="mono" id="brollSt">16 clips · <span class="hov">pasa el mouse</span><span class="tap">toca</span> para reproducir</span></div>
+      <div class="ph"><b data-en="BIN · LOOSE SHOTS">BIN · TOMAS SUELTAS</b><span class="mono" id="brollSt" data-en="16 clips · <span class='hov'>hover</span><span class='tap'>tap</span> to play">16 clips · <span class="hov">pasa el mouse</span><span class="tap">toca</span> para reproducir</span></div>
       <div class="bgrid" id="bgrid"></div>
     </div>
   </div>
 </section>
 
 <!-- ================= 4. COLOR Y AUDIO ================= -->
-<section id="color" data-label="Color y audio" data-color="#a7802f">
+<section id="color" data-label="Color y audio" data-en-label="Color &amp; audio" data-color="#a7802f">
   <div class="wrap">
     <div class="shead reveal">
-      <div><span class="mono">Color · Audio</span><h2>Color y sonido</h2></div>
-      <p>Hago el color de documentales de otros directores y de mis propios rodajes. Abajo puedes mover la línea para ver una toma antes y después del color, y escuchar cómo dejo el audio de una entrevista.</p>
+      <div><span class="mono">Color · Audio</span><h2 data-en="Color and sound">Color y sonido</h2></div>
+      <p data-en="I grade documentaries for other directors and for my own shoots. Below you can drag the line to see a shot before and after color, and hear how I finish the audio of an interview.">Hago el color de documentales de otros directores y de mis propios rodajes. Abajo puedes mover la línea para ver una toma antes y después del color, y escuchar cómo dejo el audio de una entrevista.</p>
     </div>
     <!-- Colaboraciones: se generan desde COLLABS en el script. La primera sale destacada. -->
-    <div class="panel collab reveal"><div class="ph"><b>COLABORACIONES · COLOR PARA CINE</b><span class="mono" id="colN"></span></div>
+    <div class="panel collab reveal"><div class="ph"><b data-en="COLLABORATIONS · COLOR FOR FILM">COLABORACIONES · COLOR PARA CINE</b><span class="mono" id="colN"></span></div>
       <div id="collabs"></div></div>
 
     <div class="panel reveal" style="margin-top:14px">
       <!-- Fotogramas reales en assets/color/: nombre.jpg (tu etalonaje) y nombre-log.jpg (antes). Para agregar una escena, súmala a SCENES en el script. -->
-      <div class="ph"><b>VISOR · ANTES / DESPUÉS</b><span class="mono">arrastra la línea · elige una escena</span></div>
+      <div class="ph"><b data-en="VIEWER · BEFORE / AFTER">VISOR · ANTES / DESPUÉS</b><span class="mono" data-en="drag the line · pick a scene">arrastra la línea · elige una escena</span></div>
       <div class="vw">
         <div class="grade" id="grade"><div id="gB"></div><div class="split" id="gA"></div><div class="gbar" id="gbar"></div>
-          <span class="gl" id="glA" style="left:10px">LOG ORIGINAL</span><span class="gl" style="right:10px">MI ETALONAJE</span></div>
+          <span class="gl" id="glA" style="left:10px" data-en="ORIGINAL LOG">LOG ORIGINAL</span><span class="gl" style="right:10px" data-en="MY GRADE">MI ETALONAJE</span></div>
         <div class="scenes" id="scenes"></div>
       </div>
     </div>
 
     <div class="audio reveal">
-      <div class="panel"><div class="ph"><b>AUDIO · MÚSICA Y MEZCLA</b></div>
+      <div class="panel"><div class="ph"><b data-en="AUDIO · MUSIC AND MIX">AUDIO · MÚSICA Y MEZCLA</b></div>
         <div class="pc">
-          <h3 style="font-size:22px;margin-bottom:6px">Audio de entrevistas</h3>
-          <p style="color:var(--soft);font-size:14px">Limpio voces, edito la música al corte y entrego con el volumen correcto para cada plataforma.</p>
+          <h3 style="font-size:22px;margin-bottom:6px" data-en="Interview audio">Audio de entrevistas</h3>
+          <p style="color:var(--soft);font-size:14px" data-en="I clean up voices, cut the music to the edit and deliver at the right loudness for each platform.">Limpio voces, edito la música al corte y entrego con el volumen correcto para cada plataforma.</p>
           <ul class="svc-list">
-            <li><b>Limpieza de diálogo</b><span>Ruido, eco, viento y clics fuera, con apoyo de IA para aislar voces.</span></li>
-            <li><b>Musicalización</b><span>Música con licencia o compuesta, editada a la imagen.</span></li>
-            <li><b>Mezcla</b><span>Balance voz / música / ambiente, EQ, compresión y de-esser.</span></li>
+            <li data-en="<b>Dialogue cleanup</b><span>Noise, echo, wind and clicks removed, with AI help to isolate voices.</span>"><b>Limpieza de diálogo</b><span>Ruido, eco, viento y clics fuera, con apoyo de IA para aislar voces.</span></li>
+            <li data-en="<b>Music</b><span>Licensed or original music, edited to picture.</span>"><b>Musicalización</b><span>Música con licencia o compuesta, editada a la imagen.</span></li>
+            <li data-en="<b>Mix</b><span>Voice / music / ambience balance, EQ, compression and de-essing.</span>"><b>Mezcla</b><span>Balance voz / música / ambiente, EQ, compresión y de-esser.</span></li>
           </ul>
-          <div class="lufs"><div><b>−14</b><span class="mono">LUFS · redes</span></div><div><b>−23</b><span class="mono">LUFS · TV</span></div><div><b>−16</b><span class="mono">LUFS · podcast</span></div></div>
+          <div class="lufs"><div><b>−14</b><span class="mono" data-en="LUFS · social">LUFS · redes</span></div><div><b>−23</b><span class="mono">LUFS · TV</span></div><div><b>−16</b><span class="mono">LUFS · podcast</span></div></div>
         </div></div>
-      <div class="panel iv"><div class="ph"><b>ENTREVISTAS</b><span class="mono">audio de la mezcla final · <span class="hov">clic</span><span class="tap">toca</span> para escuchar</span></div>
-        <div class="ivp" id="ivp"><video id="ivv" playsinline preload="none"></video><button class="ivplay" id="ivplay" aria-label="Reproducir entrevista"></button>
+      <div class="panel iv"><div class="ph"><b data-en="INTERVIEWS">ENTREVISTAS</b><span class="mono" data-en="final mix audio · <span class='hov'>click</span><span class='tap'>tap</span> to listen">audio de la mezcla final · <span class="hov">clic</span><span class="tap">toca</span> para escuchar</span></div>
+        <div class="ivp" id="ivp"><video id="ivv" playsinline preload="none"></video><button class="ivplay" id="ivplay" aria-label="Reproducir entrevista" data-en-aria="Play interview"></button>
           <div class="ivn"><b id="ivname"></b><span id="ivrole"></span></div></div>
         <div class="ivw" id="ivw"><img id="ivw0" alt=""><div class="ivw1" id="ivw1"><img id="ivw2" alt=""></div><i class="ivh" id="ivh"></i></div>
-        <div class="ivm mono"><span id="ivt">00:00 / 00:00</span><span id="ivlufs">Audio de la mezcla final, sin retoques</span></div>
+        <div class="ivm mono"><span id="ivt">00:00 / 00:00</span><span id="ivlufs" data-en="Audio from the final mix, untouched">Audio de la mezcla final, sin retoques</span></div>
         <div class="ivl" id="ivl"></div>
       </div>
     </div>
@@ -727,37 +750,37 @@
 </section>
 
 <!-- ================= 5. PROCESO ================= -->
-<section id="proceso" data-label="Proceso" data-color="#6d7a45">
+<section id="proceso" data-label="Proceso" data-en-label="Process" data-color="#6d7a45">
   <div class="wrap">
     <div class="shead reveal">
-      <div><span class="mono">Flujo de trabajo</span><h2>Cómo trabajo</h2></div>
-      <p>Un proceso claro, con entregas por etapa y revisiones sobre la marcha.</p>
+      <div><span class="mono" data-en="Workflow">Flujo de trabajo</span><h2 data-en="How I work">Cómo trabajo</h2></div>
+      <p data-en="A clear process, with deliveries at each stage and reviews along the way.">Un proceso claro, con entregas por etapa y revisiones sobre la marcha.</p>
     </div>
     <div class="panel flow reveal">
-      <div class="ph"><b>NODOS · FLUJO DE TRABAJO</b><span class="mono" id="flowSt">reproduciendo · <span class="hov">clic en</span><span class="tap">toca</span> un nodo</span></div>
+      <div class="ph"><b data-en="NODES · WORKFLOW">NODOS · FLUJO DE TRABAJO</b><span class="mono" id="flowSt" data-en="playing · <span class='hov'>click</span><span class='tap'>tap</span> a node">reproduciendo · <span class="hov">clic en</span><span class="tap">toca</span> un nodo</span></div>
       <div class="nodes-wrap">
         <div class="nodes" id="nodes"></div>
-        <div class="phases"><span style="--c:#5b6f8a;grid-column:1">Preproducción</span><span style="--c:#8c6c4c;grid-column:2">Rodaje</span><span style="--c:#4c7a76;grid-column:3/7">Postproducción</span><span style="--c:#6d7a45;grid-column:7">Entrega</span></div>
+        <div class="phases"><span style="--c:#5b6f8a;grid-column:1" data-en="Pre-production">Preproducción</span><span style="--c:#8c6c4c;grid-column:2" data-en="Shoot">Rodaje</span><span style="--c:#4c7a76;grid-column:3/7" data-en="Post-production">Postproducción</span><span style="--c:#6d7a45;grid-column:7" data-en="Delivery">Entrega</span></div>
       </div>
       <div class="fdet" id="fdet"></div>
     </div>
     <div class="panel fx reveal">
-      <div class="pc" style="border-right:1px solid var(--line)"><span class="mono">Efectos · IA</span>
-        <h3 style="font-size:20px;margin-top:8px">Herramientas de IA en postproducción</h3>
-        <p>Las uso para tareas mecánicas: transcribir, subtitular, aislar voces o reencuadrar a vertical. El montaje, el color y la mezcla los hago yo.</p></div>
+      <div class="pc" style="border-right:1px solid var(--line)"><span class="mono" data-en="Effects · AI">Efectos · IA</span>
+        <h3 style="font-size:20px;margin-top:8px" data-en="AI tools in post-production">Herramientas de IA en postproducción</h3>
+        <p data-en="I use them for mechanical tasks: transcribing, subtitling, isolating voices or reframing to vertical. The edit, the color and the mix are done by me.">Las uso para tareas mecánicas: transcribir, subtitular, aislar voces o reencuadrar a vertical. El montaje, el color y la mezcla los hago yo.</p></div>
       <div class="fxlist">
-        <div>Transcripción automática</div><div>Subtítulos en varios idiomas</div><div>Aislamiento de voz</div>
-        <div>Reencuadre a vertical 9:16</div><div>Escalado de resolución</div><div>Búsqueda de clips por contenido</div>
+        <div data-en="Automatic transcription">Transcripción automática</div><div data-en="Subtitles in several languages">Subtítulos en varios idiomas</div><div data-en="Voice isolation">Aislamiento de voz</div>
+        <div data-en="Reframing to vertical 9:16">Reencuadre a vertical 9:16</div><div data-en="Resolution upscaling">Escalado de resolución</div><div data-en="Search clips by content">Búsqueda de clips por contenido</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= 6. SOBRE MÍ ================= -->
-<section id="sobre" data-label="Sobre mí" data-color="#85566a">
+<section id="sobre" data-label="Sobre mí" data-en-label="About" data-color="#85566a">
   <div class="wrap">
     <div class="about reveal">
-      <div class="panel"><div class="ph"><b>VISOR · FUENTE</b><span class="mono">retrato.jpg</span></div>
+      <div class="panel"><div class="ph"><b data-en="VIEWER · SOURCE">VISOR · FUENTE</b><span class="mono">retrato.jpg</span></div>
         <!-- Reemplaza por: <img src="retrato.jpg" alt="Tu nombre"> -->
         <div class="portrait" id="portrait"><img id="pimg" src="assets/fotos/retrato.jpg" alt="Ronald Guzmán Dávila" loading="lazy" style="object-position:50% 85%">
           <div class="pvig"></div><div class="pgrain"></div>
@@ -767,91 +790,91 @@
             <div class="pt mono"><span><i class="dot"></i>REC · A001_C014</span><span>ISO 800 · 5600K · f/2.8</span></div>
             <div class="pb"><canvas id="pwave"></canvas><div class="pbl mono"><span>LUT · RNNLD_DOC</span><span id="ptc">00:00:00:00</span></div></div>
           </div></div></div>
-      <div class="panel"><div class="ph"><b>INSPECTOR · SOBRE MÍ</b><span class="mono">perfil.mov</span></div>
+      <div class="panel"><div class="ph"><b data-en="INSPECTOR · ABOUT ME">INSPECTOR · SOBRE MÍ</b><span class="mono">perfil.mov</span></div>
         <div class="pc">
-          <h2 style="font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin-bottom:16px">Hola, soy Ronald Guzmán Dávila.</h2>
-          <p>Realizador audiovisual con 14 años de oficio. Trabajo entre el periodismo, el documental y el contenido para marcas.</p>
-          <p>Grabo, vuelo el drone, edito, coloreo y mezclo mis propios proyectos, así que desde el rodaje ya sé cómo se va a montar y mezclar.</p>
-          <dl class="meta"><dt>Base</dt><dd>Guayaquil · viajo</dd><dt>Formatos</dt><dd>16:9 · 9:16 · 1:1 · 4K</dd><dt>Idiomas</dt><dd>Español</dd><dt>Respuesta</dt><dd>menos de 24 h</dd></dl>
+          <h2 style="font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin-bottom:16px" data-en="Hi, I'm Ronald Guzmán Dávila.">Hola, soy Ronald Guzmán Dávila.</h2>
+          <p data-en="Filmmaker with 14 years in the trade. I work across journalism, documentary and brand content.">Realizador audiovisual con 14 años de oficio. Trabajo entre el periodismo, el documental y el contenido para marcas.</p>
+          <p data-en="I shoot, fly the drone, edit, grade and mix my own projects, so from the shoot I already know how it will be cut and mixed.">Grabo, vuelo el drone, edito, coloreo y mezclo mis propios proyectos, así que desde el rodaje ya sé cómo se va a montar y mezclar.</p>
+          <dl class="meta"><dt>Base</dt><dd data-en="Guayaquil · I travel">Guayaquil · viajo</dd><dt data-en="Formats">Formatos</dt><dd>16:9 · 9:16 · 1:1 · 4K</dd><dt data-en="Languages">Idiomas</dt><dd data-en="Spanish · English">Español · inglés</dd><dt data-en="Reply time">Respuesta</dt><dd data-en="under 24 h">menos de 24 h</dd></dl>
         </div></div>
     </div>
-    <div class="panel dig reveal"><div class="ph"><b>OTRO FORMATO · DIGITAL</b><span class="mono">también desarrollo</span></div>
+    <div class="panel dig reveal"><div class="ph"><b data-en="OTHER FORMAT · DIGITAL">OTRO FORMATO · DIGITAL</b><span class="mono" data-en="I also build">también desarrollo</span></div>
       <div class="digb">
         <div class="digt">
-          <div><span class="mono">Webs · apps · herramientas</span>
-          <h3>Además del video, construyo páginas web, apps y herramientas personalizadas.</h3></div>
-          <div><p>Cuéntame cuál es tu presupuesto y lo adaptamos pensando en escalabilidad, para que pueda crecer junto con tu negocio.</p>
+          <div><span class="mono" data-en="Websites · apps · tools">Webs · apps · herramientas</span>
+          <h3 data-en="Besides video, I build websites, apps and custom tools.">Además del video, construyo páginas web, apps y herramientas personalizadas.</h3></div>
+          <div><p data-en="Tell me your budget and we'll shape it with scalability in mind, so it can grow with your business.">Cuéntame cuál es tu presupuesto y lo adaptamos pensando en escalabilidad, para que pueda crecer junto con tu negocio.</p>
           <ul class="digl">
-            <li><b>Páginas web</b><span>Portafolios como este, landing pages y tiendas.</span></li>
-            <li><b>Apps</b><span>Pedidos, catálogos y reservas, en web y celular.</span></li>
-            <li><b>Herramientas a medida</b><span>Formularios, calculadoras, paneles y automatizaciones.</span></li>
+            <li data-en="<b>Websites</b><span>Portfolios like this one, landing pages and online stores.</span>"><b>Páginas web</b><span>Portafolios como este, landing pages y tiendas.</span></li>
+            <li data-en="<b>Apps</b><span>Ordering, catalogs and bookings, on web and mobile.</span>"><b>Apps</b><span>Pedidos, catálogos y reservas, en web y celular.</span></li>
+            <li data-en="<b>Custom tools</b><span>Forms, calculators, dashboards and automations.</span>"><b>Herramientas a medida</b><span>Formularios, calculadoras, paneles y automatizaciones.</span></li>
           </ul>
-          <a class="cta" href="#contacto" id="digCta">Cotizar un proyecto digital</a></div>
+          <a class="cta" href="#contacto" id="digCta" data-en="Get a quote for a digital project">Cotizar un proyecto digital</a></div>
         </div>
         <div class="digs">
           <a class="dbrow" href="https://guzmandavila.github.io/pluggerestore/" target="_blank" rel="noopener">
             <span class="dbar"><i></i><i></i><i></i><span class="durl mono">guzmandavila.github.io/pluggerestore</span></span>
-            <img src="assets/digital/pluggere.jpg" alt="Tienda en línea Pluggere: catálogo de electrónicos e instrumentos" loading="lazy">
+            <img src="assets/digital/pluggere.jpg" alt="Tienda en línea Pluggere: catálogo de electrónicos e instrumentos" data-en-alt="Pluggere online store: catalog of electronics and instruments" loading="lazy">
           </a>
           <a class="dphone" href="https://clowder.cafe/" target="_blank" rel="noopener">
-            <img src="assets/digital/clowder.jpg" alt="App de pedidos de Clowder Coffee House en el celular" loading="lazy">
+            <img src="assets/digital/clowder.jpg" alt="App de pedidos de Clowder Coffee House en el celular" data-en-alt="Clowder Coffee House ordering app on a phone" loading="lazy">
           </a>
           <div class="dcap">
-            <a href="https://guzmandavila.github.io/pluggerestore/" target="_blank" rel="noopener"><span class="mono">Tienda · catálogo</span><b>Pluggere ↗</b></a>
-            <a href="https://clowder.cafe/" target="_blank" rel="noopener"><span class="mono">App de pedidos</span><b>Clowder Coffee House ↗</b></a>
+            <a href="https://guzmandavila.github.io/pluggerestore/" target="_blank" rel="noopener"><span class="mono" data-en="Store · catalog">Tienda · catálogo</span><b>Pluggere ↗</b></a>
+            <a href="https://clowder.cafe/" target="_blank" rel="noopener"><span class="mono" data-en="Ordering app">App de pedidos</span><b>Clowder Coffee House ↗</b></a>
           </div>
         </div>
       </div></div>
     <div class="bts reveal">
-      <div class="panel"><div class="ph"><b>CÁMARA A · EN RODAJE</b><span class="mono">rodaje.jpg</span></div><img src="assets/fotos/rodaje.jpg" alt="Grabando una entrevista" loading="lazy"></div>
-      <div class="panel"><div class="ph"><b>CÁMARA B · EN LA SALA</b><span class="mono">sala_de_edicion.jpg</span></div><img src="assets/fotos/sala-edicion.jpg" alt="Sala de edición y mezcla" loading="lazy"></div>
+      <div class="panel"><div class="ph"><b data-en="CAMERA A · ON SET">CÁMARA A · EN RODAJE</b><span class="mono">rodaje.jpg</span></div><img src="assets/fotos/rodaje.jpg" alt="Grabando una entrevista" data-en-alt="Filming an interview" loading="lazy"></div>
+      <div class="panel"><div class="ph"><b data-en="CAMERA B · IN THE SUITE">CÁMARA B · EN LA SALA</b><span class="mono">sala_de_edicion.jpg</span></div><img src="assets/fotos/sala-edicion.jpg" alt="Sala de edición y mezcla" data-en-alt="Editing and mixing suite" loading="lazy"></div>
     </div>
-    <div class="panel reveal" style="margin-top:14px"><div class="ph"><b>CLIENTES</b><span class="mono">han confiado</span></div>
+    <div class="panel reveal" style="margin-top:14px"><div class="ph"><b data-en="CLIENTS">CLIENTES</b><span class="mono" data-en="who have trusted me">han confiado</span></div>
       <div class="logos"><span class="lg"><img src="assets/logos/vistazo.png" alt="Vistazo" style="height:30px" loading="lazy"></span><span class="lg"><img src="assets/logos/rts.svg" alt="RTS Radio Télévision Suisse" style="height:42px" loading="lazy"></span><span class="lg"><img src="assets/logos/revista-hogar.png" alt="Revista Hogar" style="height:28px" loading="lazy"></span><span class="lg"><img src="assets/logos/agripac.png" alt="Agripac" style="height:68px" loading="lazy"></span><span class="lg"><img src="assets/logos/panteon.png" alt="Panteón Bosque de la Vida" style="height:44px" loading="lazy"></span><span class="lg"><img src="assets/logos/la-rotonda.png" alt="La Rotonda Shopping Center" style="height:54px" loading="lazy"></span><span class="lg"><img src="assets/logos/ecotec.png" alt="Universidad ECOTEC" style="height:34px" loading="lazy"></span><span class="lg"><img src="assets/logos/prefectura-guayas.png" alt="Prefectura del Guayas" style="height:38px" loading="lazy"></span><span class="lg"><img src="assets/logos/gadere.png" alt="Gadere" style="height:30px" loading="lazy"></span><span class="lg"><img src="assets/logos/veolia.png" alt="Veolia" style="height:32px" loading="lazy"></span><span class="lg"><img src="assets/logos/interagua.png" alt="Interagua" style="height:50px" loading="lazy"></span><span class="lg"><img src="assets/logos/pronaca.png" alt="Pronaca" style="height:24px" loading="lazy"></span><span class="lg"><img src="assets/logos/polimusic.png" alt="Polimusic" style="height:62px" loading="lazy"></span></div></div>
   </div>
 </section>
 
 <!-- ================= 7. CONTACTO ================= -->
-<section id="contacto" data-label="Contacto" data-color="#a5473b">
+<section id="contacto" data-label="Contacto" data-en-label="Contact" data-color="#a5473b">
   <div class="wrap">
     <div class="shead reveal">
-      <div><span class="mono">Servicios · cotiza tu proyecto</span><h2>Contacto</h2></div>
-      <p class="lead"><b>¿Qué necesitas?</b>Elige un servicio, mira qué incluye y cuánto tarda, y pídeme una propuesta por WhatsApp. Los precios te los paso según tu proyecto.</p>
+      <div><span class="mono" data-en="Services · get a quote">Servicios · cotiza tu proyecto</span><h2 data-en="Contact">Contacto</h2></div>
+      <p class="lead" data-en="<b>What do you need?</b>Pick a service, see what it includes and how long it takes, and ask me for a proposal on WhatsApp. I'll send you prices based on your project."><b>¿Qué necesitas?</b>Elige un servicio, mira qué incluye y cuánto tarda, y pídeme una propuesta por WhatsApp. Los precios te los paso según tu proyecto.</p>
     </div>
     <!-- Lista de servicios (array SRV del script). Los botones abren WhatsApp con el mensaje ya escrito (WA_NUM). -->
     <div class="pick reveal">
-      <div class="panel"><div class="ph"><b>1 · ELIGE UN SERVICIO</b><span class="mono">8 servicios</span></div>
-        <div class="pre" id="pre" role="group" aria-label="Elige un servicio"></div>
+      <div class="panel"><div class="ph"><b data-en="1 · PICK A SERVICE">1 · ELIGE UN SERVICIO</b><span class="mono" data-en="8 services">8 servicios</span></div>
+        <div class="pre" id="pre" role="group" aria-label="Elige un servicio" data-en-aria="Pick a service"></div>
       </div>
-      <aside class="panel insp" aria-label="Tu consulta"><div class="ph"><b>2 · PIDE TU PROPUESTA</b><span class="mono" id="inN">sin elegir</span></div>
+      <aside class="panel insp" aria-label="Tu consulta" data-en-aria="Your inquiry"><div class="ph"><b data-en="2 · ASK FOR A PROPOSAL">2 · PIDE TU PROPUESTA</b><span class="mono" id="inN" data-en="none selected">sin elegir</span></div>
         <div class="pc">
-          <p class="inh" id="inH" aria-live="polite">Toca un servicio para ver qué incluye y cuánto tarda.</p>
+          <p class="inh" id="inH" aria-live="polite" data-en="Tap a service to see what it includes and how long it takes.">Toca un servicio para ver qué incluye y cuánto tarda.</p>
           <ul class="inc" id="inc" hidden></ul>
-          <div class="imeta" id="inE" hidden><span>Entrega típica</span><span id="inEv"></span></div>
-          <label class="iname">Tu nombre (opcional)<input id="cName" autocomplete="name" placeholder="Ej.: María Pérez"></label>
-          <button class="cta wsp" id="cProp" type="button">Pedir propuesta por WhatsApp</button>
-          <button class="cta ghost" id="cPrec" type="button">Pedir precios</button>
-          <p class="done" id="done" role="status">Listo. Se abrió WhatsApp con tu mensaje: solo dale enviar.</p>
-          <div class="me"><img src="assets/fotos/retrato.jpg" alt="" loading="lazy"><span>Te respondo yo, Ronald, en menos de 24 horas.</span></div>
+          <div class="imeta" id="inE" hidden><span data-en="Typical delivery">Entrega típica</span><span id="inEv"></span></div>
+          <label class="iname"><span data-en="Your name (optional)">Tu nombre (opcional)</span><input id="cName" autocomplete="name" placeholder="Ej.: María Pérez" data-en-ph="e.g. Jane Smith"></label>
+          <button class="cta wsp" id="cProp" type="button" data-en="Ask for a proposal on WhatsApp">Pedir propuesta por WhatsApp</button>
+          <button class="cta ghost" id="cPrec" type="button" data-en="Ask for prices">Pedir precios</button>
+          <p class="done" id="done" role="status" data-en="Done. WhatsApp opened with your message: just hit send.">Listo. Se abrió WhatsApp con tu mensaje: solo dale enviar.</p>
+          <div class="me"><img src="assets/fotos/retrato.jpg" alt="" loading="lazy"><span data-en="You'll hear back from me, Ronald, within 24 hours.">Te respondo yo, Ronald, en menos de 24 horas.</span></div>
         </div>
       </aside>
-      <div class="pbar" id="pbar"><span><b id="pbN"></b><span>Te respondo en menos de 24 h</span></span><button class="cta wsp" id="pbProp" type="button">Pedir propuesta</button></div>
+      <div class="pbar" id="pbar"><span><b id="pbN"></b><span data-en="I reply within 24 h">Te respondo en menos de 24 h</span></span><button class="cta wsp" id="pbProp" type="button" data-en="Ask for a proposal">Pedir propuesta</button></div>
     </div>
     <div class="destrow reveal">
       <a class="panel ig" href="https://instagram.com/guzzmandro" target="_blank" rel="noopener">
         <span class="igav"><img src="assets/fotos/retrato.jpg" alt="" loading="lazy"></span>
-        <span class="igt"><span class="mono">Instagram</span><b>@guzzmandro</b><span>Rodajes, detrás de cámara y trabajos recientes.</span></span>
-        <span class="igb">Ver perfil</span>
+        <span class="igt"><span class="mono">Instagram</span><b>@guzzmandro</b><span data-en="Shoots, behind the scenes and recent work.">Rodajes, detrás de cámara y trabajos recientes.</span></span>
+        <span class="igb" data-en="View profile">Ver perfil</span>
       </a>
       <div class="panel wa">
-        <span class="mono">Red de colaboradores</span>
-        <h3>¿Quieres trabajar conmigo?</h3>
-        <p>Estoy armando una red de creativos para delegar proyectos. Si eres de alguno de estos oficios, elige el tuyo y mándame tu portafolio.</p>
+        <span class="mono" data-en="Collaborator network">Red de colaboradores</span>
+        <h3 data-en="Want to work with me?">¿Quieres trabajar conmigo?</h3>
+        <p data-en="I'm building a network of creatives to hand projects to. If you work in one of these trades, pick yours and send me your portfolio.">Estoy armando una red de creativos para delegar proyectos. Si eres de alguno de estos oficios, elige el tuyo y mándame tu portafolio.</p>
         <div class="roles" id="roles">
-          <button type="button">Camarógrafo</button><button type="button">Piloto de drone</button><button type="button">Editor</button>
-          <button type="button">Colorista</button><button type="button">Sonidista</button><button type="button">Motion graphics</button>
+          <button type="button" data-en="Camera operator">Camarógrafo</button><button type="button" data-en="Drone pilot">Piloto de drone</button><button type="button" data-en="Editor">Editor</button>
+          <button type="button" data-en="Colorist">Colorista</button><button type="button" data-en="Sound recordist">Sonidista</button><button type="button" data-en="Motion graphics">Motion graphics</button>
         </div>
-        <a class="cta" id="unirme" href="#" target="_blank" rel="noopener">Unirme a la red</a>
+        <a class="cta" id="unirme" href="#" target="_blank" rel="noopener" data-en="Join the network">Unirme a la red</a>
       </div>
       <!-- Ocultos por ahora:
       <a href="https://vimeo.com/USUARIO" target="_blank" rel="noopener">Vimeo</a>
@@ -861,23 +884,42 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span class="mono">© 2026 RNNLD · Producción audiovisual</span><span class="mono">Guayaquil · Ecuador</span></div></footer>
+<footer><div class="wrap"><span class="mono" data-en="© 2026 RNNLD · Video production">© 2026 RNNLD · Producción audiovisual</span><span class="mono">Guayaquil · Ecuador</span></div></footer>
 
 <!-- Navegador inferior -->
-<div class="navtl" aria-label="Navegación por secciones">
-  <div class="lab">PÁG</div>
+<div class="navtl" aria-label="Navegación por secciones" data-en-aria="Section navigation">
+  <div class="lab" data-en="PAGE">PÁG</div>
   <div class="lane" id="navlane"><div class="nh" id="nh"></div></div>
   <span class="tc" id="ntc">00:00:00:00</span>
   <i class="nprog" id="nprog"></i>
 </div>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor"><button class="x" aria-label="Cerrar">×</button><div class="box" id="mbox"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor" data-en-aria="Player"><button class="x" aria-label="Cerrar" data-en-aria="Close">×</button><div class="box" id="mbox"></div></div>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const pad=n=>String(n).padStart(2,'0');
 // Movimiento reducido: sin video de fondo, timecodes quietos, flujo en pausa y contadores sin animar
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ===== IDIOMA =====
+   window.LANG lo decide el script del <head>. En la página, cada texto en español lleva su traducción al lado:
+   data-en="…" (contenido) y data-en-aria / -title / -alt / -ph (placeholder) / -label (data-label de la sección).
+   En los datos del script: en:{…} dentro de cada objeto, y T("español","english") para textos sueltos. */
+const EN=window.LANG==='en',T=(es,en)=>EN?en:es;
+const tr=a=>{if(EN)a.forEach(o=>o.en&&Object.assign(o,o.en));return a};
+if(EN){
+  $$('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);
+  const AT={enAria:'aria-label',enTitle:'title',enAlt:'alt',enPh:'placeholder',enLabel:'data-label'};
+  for(const k in AT)$$(`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}]`).forEach(e=>e.setAttribute(AT[k],e.dataset[k]));
+  document.title='Video production and drone in Guayaquil, Ecuador · RNNLD — Ronald Guzmán Dávila';
+  const md=document.querySelector('meta[name="description"]');if(md)md.content='Filmmaker in Guayaquil, Ecuador: filming, drone footage, editing, color grading and audio mixing. News features, documentaries, reels and interviews.';
+  const cn=document.querySelector('link[rel="canonical"]');if(cn)cn.href='https://guzmandavila.github.io/rnnld/?lang=en';
+  const ct=document.querySelector('.top .cta[href="#contacto"]');if(ct)ct.textContent='Get a quote';
+  const eb=document.getElementById('estBtn');if(eb){eb.textContent='Studio mode';eb.title='See your site as a 360° room and arrange the windows your way'}}
+$$('.lang a').forEach(a=>{if(a.hreflang===window.LANG)a.setAttribute('aria-current','true');
+  // conserva la sección en la que estás al cambiar de idioma
+  a.addEventListener('click',()=>{const on=document.querySelector('#tabs a.on');a.href='?lang='+a.hreflang+(on?on.getAttribute('href'):'')})});
+document.documentElement.classList.remove('i18n');
 const toTC=fr=>`${pad(Math.floor(fr/90000))}:${pad(Math.floor(fr/1500)%60)}:${pad(Math.floor(fr/25)%60)}:${pad(fr%25)}`;
 
 /* ===== VIDEOS =====
@@ -896,7 +938,7 @@ let hf=0;if(!RM)setInterval(()=>{hf++;$('#heroTc').textContent=toTC(hf)},40);
 function openVideo(key,vertical){const id=VIDEOS[key];$('#mbox').classList.toggle('vert',!!vertical);$('#mbox').classList.remove('poster');
   $('#mbox').innerHTML=!id?'':/\.(mp4|webm|mov)$/i.test(id)?`<video src="${id}" poster="${key==='reel'?'assets/fondo.jpg':`assets/trabajos/${key}.jpg`}" controls autoplay playsinline></video>`
    :`<iframe src="https://www.youtube.com/embed/${id.split('@')[0]}?autoplay=1&rel=0${id.includes('@')?'&start='+id.split('@')[1]:''}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-  if(!id)$('#mbox').innerHTML=`<div class="msg"><div><p class="mono">Reproductor</p><p style="margin-top:10px;font-size:20px">Aquí se reproduce tu video de YouTube o Vimeo.</p><p style="color:var(--mut);margin-top:6px">Agrega su ID en el objeto VIDEOS del código.</p></div></div>`;
+  if(!id)$('#mbox').innerHTML=`<div class="msg"><div><p class="mono">${T('Reproductor','Player')}</p><p style="margin-top:10px;font-size:20px">${T('Aquí se reproduce tu video de YouTube o Vimeo.','Your YouTube or Vimeo video plays here.')}</p><p style="color:var(--mut);margin-top:6px">${T('Agrega su ID en el objeto VIDEOS del código.','Add its ID to the VIDEOS object in the code.')}</p></div></div>`;
   showModal()}
 function openImage(src,alt){$('#mbox').classList.remove('vert');$('#mbox').classList.add('poster');
   $('#mbox').innerHTML=`<img src="${src}" alt="${alt}">`;showModal()}
@@ -925,31 +967,54 @@ const SVC=[["cam","Grabación","00:45:12","Cámara, iluminación y sonido direct
  ["color","Colorización","00:30:00","Corrección y etalonaje. Pieles naturales, LOG a Rec.709 y looks a medida.","#6b3b2a"],
  ["music","Musicalización","00:08:24","Selección, edición y composición musical. Sonido que acompaña el corte.","#5f4a1c"],
  ["wave","Audio y mezcla","00:22:10","Limpieza de ruido, voces claras, mezcla y volumen correcto para redes y TV.","#1f5b44"]];
+const SVC_EN={cam:["Filming","Camera, lighting and location sound. Interviews, events, corporate and fiction."],
+ drone:["Drone","4K aerial shots in LOG and cinematic moves."],
+ cut:["Editing","Edits with rhythm and story: vertical reels, news features and documentaries."],
+ color:["Color grading","Correction and grading. Natural skin tones, LOG to Rec.709 and custom looks."],
+ music:["Music","Music selection, editing and composition. Sound that follows the cut."],
+ wave:["Audio & mix","Noise cleanup, clear voices, mixing and the right loudness for social media and TV."]};
+if(EN)SVC.forEach(x=>{const e=SVC_EN[x[0]];x[1]=e[0];x[3]=e[1]});
 // Portadas: fotogramas de tus propios videos, en assets/servicios/
 const SVC_IMG={cam:"grabacion",drone:"drone",cut:"edicion",color:"color",music:"musicalizacion",wave:"audio"};
-$('#bin').innerHTML=SVC.map((s,i)=>`<div class="clip"><div class="th" style="background:${s[4]} url(assets/servicios/${SVC_IMG[s[0]]}.jpg) center/cover"><span class="n">0${i+1}</span>${s[0]==='color'?'<span class="ab">ANTES · DESPUÉS</span>':''}<svg viewBox="0 0 24 24">${IC[s[0]]}</svg><span class="d">${s[2]}</span></div><h3>${s[1]}</h3><p>${s[3]}</p></div>`).join('');
+$('#bin').innerHTML=SVC.map((s,i)=>`<div class="clip"><div class="th" style="background:${s[4]} url(assets/servicios/${SVC_IMG[s[0]]}.jpg) center/cover"><span class="n">0${i+1}</span>${s[0]==='color'?'<span class="ab">'+T('ANTES · DESPUÉS','BEFORE · AFTER')+'</span>':''}<svg viewBox="0 0 24 24">${IC[s[0]]}</svg><span class="d">${s[2]}</span></div><h3>${s[1]}</h3><p>${s[3]}</p></div>`).join('');
 
 /* ---------- Trabajos en la línea de tiempo ---------- */
 // Un objeto por trabajo. f = nombre de archivo en assets/trabajos/ (sin extensión).
 // dur = duración real en segundos; vert = true si es vertical 9:16. Edita t (título), s (formato), d (descripción) y cat (filtros).
 // yt = ID de YouTube si el video está solo allí (ys = segundo en que empieza) (no hace falta el .mp4; la onda puede ser referencial).
 // Puedes añadir: client:"Nombre del cliente", year:2026, roles:["Cámara","Edición","Color"]
-const WORKS=[
- {f:"aun-hay-hielo",t:"Aún Hay Hielo",s:"Reel · Reportaje ambiental",dur:127.9,vert:true,cat:["reel","documental"],d:"Reportaje sobre el derretimiento de los glaciares del Chimborazo, contado en formato vertical para redes."},
- {f:"monte-sinai",t:"Monte Sinaí",s:"Reportaje · Vistazo",dur:299.6,vert:false,cat:["documental","entrevista"],d:"Reportaje para Vistazo en Monte Sinaí, al noroeste de Guayaquil, donde el deporte se ha convertido en mucho más que una actividad para ocupar el tiempo libre de niños y niñas."},
- {f:"emelec-95",yt:"gqyrazOetYY",ys:383,t:"Emelec · 95 años",s:"Documental institucional · Fútbol",dur:685,vert:false,cat:["documental"],year:2024,client:"Vistazo · Club Sport Emelec",d:"Documental institucional por los 95 años del Club Sport Emelec: su historia, su hinchada y los nombres que marcaron al Bombillo. Publicado por Revista Vistazo."},
- {f:"camaron-fabrica",yt:"h12_wN5codo",t:"Desde la Fábrica · Camarón",s:"Documental · Proceso industrial",dur:759,vert:false,cat:["documental","industrial"],year:2023,client:"Vistazo · Acuatecsa",roles:["Cinematografía"],d:"Capítulo de Desde la Fábrica en Acuatecsa: cómo se produce el camarón ecuatoriano, uno de los más apetecidos del mundo, desde el laboratorio hasta la exportación."},
- {f:"ensa-fabrica",yt:"7koHWpFCJFs",ys:318,t:"Desde la Fábrica · ENSA",s:"Documental · Proceso industrial",dur:650,vert:false,cat:["documental","industrial"],year:2022,client:"Vistazo",roles:["Realización"],d:"Capítulo de Desde la Fábrica en ENSA, la imprenta donde se producen las revistas Vistazo: del papel en bobina a la revista terminada."},
- {f:"cometa-sucre-lejos",yt:"CfwpyJeH-tM",t:"Cometa Sucre · Lejos",s:"Sesión en vivo · Música",dur:204,vert:false,cat:["musica"],year:2024,client:"Cometa Sucre",d:"Sesión en vivo de la banda Cometa Sucre desde el estudio de Uve Sounds, para el Showcase de Estudio B de Radio City. Grabada en Guayaquil en junio de 2024."},
- {f:"omar-rincon",t:"Omar Rincón",s:"Reel · Entrevista",dur:142.0,vert:true,cat:["reel","entrevista"],d:"Entrevista editada en formato reel, con subtítulos dinámicos."},
- {f:"polly-gaby-bts",t:"Polly & Gaby · Portada",s:"Detrás de cámara · Entrevista",dur:193.2,vert:true,cat:["bts","entrevista"],d:"Detrás de cámaras de una sesión de portada para revista, con entrevista a las protagonistas."},
- {f:"mirella-cesa-bts",t:"Mirella Cesa · BTS",s:"Detrás de cámara · Reel",dur:133.6,vert:true,cat:["bts","reel"],d:"Detrás de cámaras de una sesión de fotos, editado para redes."},
- {f:"moff-giovanna",t:"MOFF · Giovanna",s:"Reel · Moda",dur:68.9,vert:true,cat:["reel"],d:"Pieza de moda en formato vertical."},
- {f:"cita-vip",t:"Cita VIP",s:"Reel · Promo",dur:81.9,vert:true,cat:["reel"],d:"Promo para redes grabada en restaurante."},
- {f:"la-rotonda-nina",t:"La Rotonda · Nina",s:"Reel · Promo",dur:88.7,vert:true,cat:["reel"],d:"Reel promocional para un centro comercial, con una protagonista de cuatro patas."},
- {f:"hogar-noe",t:"Hogar · Noe",s:"Reel · Promo gastronómica",dur:17.0,vert:true,cat:["reel"],d:"Promo corta de gastronomía para redes."},
- {f:"panteon-metropolitano",t:"Panteón Metropolitano",s:"Corporativo · Servicios",dur:94.8,vert:false,cat:["corporativo"],d:"Video institucional de servicios y productos, con tomas aéreas de las instalaciones."},
- {f:"agripac",t:"Agripac · Tráiler",s:"Corporativo · Tráiler",dur:30.2,vert:true,cat:["corporativo","reel"],d:"Tráiler corporativo para la industria agrícola."}];
+// en:{…} = textos en inglés (título, formato, descripción, cliente, roles)
+const WORKS=tr([
+ {f:"aun-hay-hielo",t:"Aún Hay Hielo",s:"Reel · Reportaje ambiental",dur:127.9,vert:true,cat:["reel","documental"],d:"Reportaje sobre el derretimiento de los glaciares del Chimborazo, contado en formato vertical para redes.",
+  en:{s:"Reel · Environmental feature",d:"A feature on the melting glaciers of Chimborazo, told in vertical format for social media."}},
+ {f:"monte-sinai",t:"Monte Sinaí",s:"Reportaje · Vistazo",dur:299.6,vert:false,cat:["documental","entrevista"],d:"Reportaje para Vistazo en Monte Sinaí, al noroeste de Guayaquil, donde el deporte se ha convertido en mucho más que una actividad para ocupar el tiempo libre de niños y niñas.",
+  en:{s:"News feature · Vistazo",d:"A feature for Vistazo in Monte Sinaí, in northwest Guayaquil, where sport has become much more than a way for kids to fill their free time."}},
+ {f:"emelec-95",yt:"gqyrazOetYY",ys:383,t:"Emelec · 95 años",s:"Documental institucional · Fútbol",dur:685,vert:false,cat:["documental"],year:2024,client:"Vistazo · Club Sport Emelec",d:"Documental institucional por los 95 años del Club Sport Emelec: su historia, su hinchada y los nombres que marcaron al Bombillo. Publicado por Revista Vistazo.",
+  en:{t:"Emelec · 95 years",s:"Institutional documentary · Football",client:"Vistazo · Club Sport Emelec",d:"Institutional documentary for the 95th anniversary of Club Sport Emelec: its history, its fans and the names that shaped El Bombillo. Published by Vistazo magazine."}},
+ {f:"camaron-fabrica",yt:"h12_wN5codo",t:"Desde la Fábrica · Camarón",s:"Documental · Proceso industrial",dur:759,vert:false,cat:["documental","industrial"],year:2023,client:"Vistazo · Acuatecsa",roles:["Cinematografía"],d:"Capítulo de Desde la Fábrica en Acuatecsa: cómo se produce el camarón ecuatoriano, uno de los más apetecidos del mundo, desde el laboratorio hasta la exportación.",
+  en:{t:"Desde la Fábrica · Shrimp",s:"Documentary · Industrial process",roles:["Cinematography"],d:"An episode of Desde la Fábrica at Acuatecsa: how Ecuadorian shrimp, among the most sought-after in the world, is produced, from the lab to export."}},
+ {f:"ensa-fabrica",yt:"7koHWpFCJFs",ys:318,t:"Desde la Fábrica · ENSA",s:"Documental · Proceso industrial",dur:650,vert:false,cat:["documental","industrial"],year:2022,client:"Vistazo",roles:["Realización"],d:"Capítulo de Desde la Fábrica en ENSA, la imprenta donde se producen las revistas Vistazo: del papel en bobina a la revista terminada.",
+  en:{s:"Documentary · Industrial process",roles:["Direction"],d:"An episode of Desde la Fábrica at ENSA, the printing plant where Vistazo magazines are made: from rolls of paper to the finished magazine."}},
+ {f:"cometa-sucre-lejos",yt:"CfwpyJeH-tM",t:"Cometa Sucre · Lejos",s:"Sesión en vivo · Música",dur:204,vert:false,cat:["musica"],year:2024,client:"Cometa Sucre",d:"Sesión en vivo de la banda Cometa Sucre desde el estudio de Uve Sounds, para el Showcase de Estudio B de Radio City. Grabada en Guayaquil en junio de 2024.",
+  en:{s:"Live session · Music",d:"Live session by the band Cometa Sucre at Uve Sounds studio, for Radio City's Estudio B Showcase. Recorded in Guayaquil in June 2024."}},
+ {f:"omar-rincon",t:"Omar Rincón",s:"Reel · Entrevista",dur:142.0,vert:true,cat:["reel","entrevista"],d:"Entrevista editada en formato reel, con subtítulos dinámicos.",
+  en:{s:"Reel · Interview",d:"An interview edited as a reel, with dynamic subtitles."}},
+ {f:"polly-gaby-bts",t:"Polly & Gaby · Portada",s:"Detrás de cámara · Entrevista",dur:193.2,vert:true,cat:["bts","entrevista"],d:"Detrás de cámaras de una sesión de portada para revista, con entrevista a las protagonistas.",
+  en:{t:"Polly & Gaby · Cover",s:"Behind the scenes · Interview",d:"Behind the scenes of a magazine cover shoot, with an interview with its two stars."}},
+ {f:"mirella-cesa-bts",t:"Mirella Cesa · BTS",s:"Detrás de cámara · Reel",dur:133.6,vert:true,cat:["bts","reel"],d:"Detrás de cámaras de una sesión de fotos, editado para redes.",
+  en:{s:"Behind the scenes · Reel",d:"Behind the scenes of a photo shoot, edited for social media."}},
+ {f:"moff-giovanna",t:"MOFF · Giovanna",s:"Reel · Moda",dur:68.9,vert:true,cat:["reel"],d:"Pieza de moda en formato vertical.",
+  en:{s:"Reel · Fashion",d:"A fashion piece in vertical format."}},
+ {f:"cita-vip",t:"Cita VIP",s:"Reel · Promo",dur:81.9,vert:true,cat:["reel"],d:"Promo para redes grabada en restaurante.",
+  en:{s:"Reel · Promo",d:"A social media promo shot at a restaurant."}},
+ {f:"la-rotonda-nina",t:"La Rotonda · Nina",s:"Reel · Promo",dur:88.7,vert:true,cat:["reel"],d:"Reel promocional para un centro comercial, con una protagonista de cuatro patas.",
+  en:{s:"Reel · Promo",d:"Promo reel for a shopping mall, starring a four-legged lead."}},
+ {f:"hogar-noe",t:"Hogar · Noe",s:"Reel · Promo gastronómica",dur:17.0,vert:true,cat:["reel"],d:"Promo corta de gastronomía para redes.",
+  en:{s:"Reel · Food promo",d:"A short food promo for social media."}},
+ {f:"panteon-metropolitano",t:"Panteón Metropolitano",s:"Corporativo · Servicios",dur:94.8,vert:false,cat:["corporativo"],d:"Video institucional de servicios y productos, con tomas aéreas de las instalaciones.",
+  en:{s:"Corporate · Services",d:"Institutional video about services and products, with aerial shots of the grounds."}},
+ {f:"agripac",t:"Agripac · Tráiler",s:"Corporativo · Tráiler",dur:30.2,vert:true,cat:["corporativo","reel"],d:"Tráiler corporativo para la industria agrícola.",
+  en:{t:"Agripac · Trailer",s:"Corporate · Trailer",d:"Corporate trailer for the agricultural industry."}}]);
 WORKS.forEach(w=>VIDEOS[w.f]=w.yt?w.yt+(w.ys?'@'+w.ys:''):`assets/trabajos/${w.f}.mp4`);
 // Ancho de cada clip proporcional a su duración (mínimo para que se lea el nombre, máximo para que uno largo no tape a los demás)
 const wts=WORKS.map(w=>Math.min(Math.max(w.dur,55),150)),tw=wts.reduce((a,b)=>a+b,0);
@@ -958,8 +1023,8 @@ const secStart=[];WORKS.reduce((a,w)=>(secStart.push(a),a+w.dur),0);
 const lv1=$('#lv1');
 WORKS.forEach((w,i)=>{const st=`left:${starts[i]}%;width:calc(${lens[i]}% - 3px)`;
   lv1.insertAdjacentHTML('beforeend',`<button type="button" class="seg v1" data-i="${i}" style="${st}" title="${w.t}" aria-pressed="false">${w.t}</button>`);
-  $('#lv2').insertAdjacentHTML('beforeend',`<div class="seg v2" data-i="${i}" style="left:${starts[i]+.6}%;width:${lens[i]*.5}%">Título · ${w.s.split(' · ')[0]}</div>`);
-  $('#la1').insertAdjacentHTML('beforeend',`<div class="seg a" data-i="${i}" style="${st};background-image:url(assets/trabajos/${w.f}-onda.png);background-size:100% 100%"${w.yt?' title="Onda referencial"':''}></div>`)});
+  $('#lv2').insertAdjacentHTML('beforeend',`<div class="seg v2" data-i="${i}" style="left:${starts[i]+.6}%;width:${lens[i]*.5}%">${T('Título','Title')} · ${w.s.split(' · ')[0]}</div>`);
+  $('#la1').insertAdjacentHTML('beforeend',`<div class="seg a" data-i="${i}" style="${st};background-image:url(assets/trabajos/${w.f}-onda.png);background-size:100% 100%"${w.yt?` title="${T('Onda referencial','Reference waveform')}"`:''}></div>`)});
 $('#la2').innerHTML=`<div class="seg m" style="left:0;width:44%"><canvas></canvas></div><div class="seg m" style="left:45%;width:55%"><canvas></canvas></div>`;
 function drawWaves(){$$('.seg canvas').forEach((c,k)=>{const w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w;c.height=h;const x=c.getContext('2d');
   x.fillStyle='#e6a23c';for(let i=0;i<w;i+=2){const a=.35+.3*Math.abs(Math.sin(i/14+k))+.15*Math.random();const hh=a*h*.85;x.fillRect(i,(h-hh)/2,1.2,hh)}})}
@@ -980,8 +1045,8 @@ function show(i){cur=i;const w=WORKS[i],img=`assets/trabajos/${w.f}.jpg`;$('.edi
   $$('.seg.v1').forEach(s=>s.setAttribute('aria-pressed',+s.dataset.i===i));
   // Si el foco está en un clip, pasa al clip activo (J/L y Anterior/Siguiente no dejan el foco atrás)
   if(document.activeElement.matches('.seg.v1'))$(`.seg.v1[data-i="${i}"]`).focus({preventScroll:true});
-  const extra=(w.client?`<div class="row"><span>Cliente</span><span>${w.client}</span></div>`:'')+(w.year?`<div class="row"><span>Año</span><span>${w.year}</span></div>`:'');
-  $('#insp').innerHTML=`<h3>${w.t}</h3><p>${w.d}</p><div class="row"><span>Formato</span><span>${w.s}</span></div><div class="row"><span>Duración</span><span>${fmtDur(w.dur)}</span></div><div class="row"><span>Aspecto</span><span>${w.vert?'9:16 vertical':'16:9 horizontal'}</span></div>${extra}<div class="roles">${(w.roles||[]).map(r=>`<span>${r}</span>`).join('')}</div><button class="cta" id="watch"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> Ver video completo</button>`;
+  const extra=(w.client?`<div class="row"><span>${T('Cliente','Client')}</span><span>${w.client}</span></div>`:'')+(w.year?`<div class="row"><span>${T('Año','Year')}</span><span>${w.year}</span></div>`:'');
+  $('#insp').innerHTML=`<h3>${w.t}</h3><p>${w.d}</p><div class="row"><span>${T('Formato','Format')}</span><span>${w.s}</span></div><div class="row"><span>${T('Duración','Duration')}</span><span>${fmtDur(w.dur)}</span></div><div class="row"><span>${T('Aspecto','Aspect ratio')}</span><span>${w.vert?'9:16 vertical':'16:9 horizontal'}</span></div>${extra}<div class="roles">${(w.roles||[]).map(r=>`<span>${r}</span>`).join('')}</div><button class="cta" id="watch"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg> ${T('Ver video completo','Watch full video')}</button>`;
   $('#watch').onclick=()=>openVideo(w.f,w.vert)}
 const jump=i=>setPos(starts[i]+.3);
 // Altura del visor = la que tendría en 16:9, así no salta la página al pasar de un trabajo horizontal a uno vertical
@@ -1002,7 +1067,7 @@ $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter
   $$('#filters button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
   $$('.seg[data-i]').forEach(s=>s.classList.toggle('off',!ok(+s.dataset.i)));
   $$('.seg.v1').forEach(s=>s.disabled=!ok(+s.dataset.i));
-  const v=visible();$('#count').textContent=`${v.length} proyecto${v.length>1?"s":""} · 23.976 fps`;jump(v[0])};
+  const v=visible();$('#count').textContent=`${v.length} ${T('proyecto','project')}${v.length>1?"s":""} · 23.976 fps`;jump(v[0])};
 // Atajos J K L (solo cuando la sección de trabajos está en pantalla)
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.key==='Escape')closeModal();
@@ -1012,44 +1077,48 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
 /* ---------- Colaboraciones ---------- */
 // Una entrada por colaboración. La primera sale destacada; las demás quedan como afiches debajo y al tocarlas pasan arriba.
 // img = afiche vertical (imgL = versión grande al ampliar), still = fotograma 16:9 del tráiler, yt = ID de YouTube.
-const COLLABS=[
+const COLLABS=tr([
  {t:"Nieta 139",tipo:"Documental",year:2025,inst:"NYU",instL:"New York University",dir:"Gabriela Pinasco Nájera",dirRol:"Dirección y edición",rol:"Colorización",
   img:"assets/creditos/nieta-139.jpg",imgL:"assets/creditos/nieta-139-grande.jpg",still:"assets/creditos/nieta-139-trailer.jpg",yt:"f8cfha0sqRM",
   d:"Etalonaje del documental, del material de cámara al color final que se ve en pantalla y en festivales.",
-  fest:[["Ganador","Oklahoma Latin American Film Festival 2025"],"IFFBoston 2026","Guayaquil International Film Festival","PampaDocFest","FESAALP 21°","Astoria Film Festival 2026"]},
+  fest:[["Ganador","Oklahoma Latin American Film Festival 2025"],"IFFBoston 2026","Guayaquil International Film Festival","PampaDocFest","FESAALP 21°","Astoria Film Festival 2026"],
+  en:{tipo:"Documentary",dirRol:"Direction and editing",rol:"Color grading",d:"Grading of the documentary, from camera footage to the final color seen on screen and at festivals.",
+   fest:[["Winner","Oklahoma Latin American Film Festival 2025"],"IFFBoston 2026","Guayaquil International Film Festival","PampaDocFest","FESAALP 21°","Astoria Film Festival 2026"]}},
  {t:"The Last People of Petra",tipo:"Documental",year:2026,inst:"NYU",instL:"New York University",dir:"Lara Dihmis",dirRol:"Dirección, producción y edición",rol:"Colorización",
   img:"assets/creditos/petra.jpg",imgL:"assets/creditos/petra-grande.jpg",
   d:"Color final del documental, del material de cámara a la versión que llega a pantalla y a premios.",
-  fest:[["Oro","Student Academy Awards 2026"],["Nominación oficial","College Television Awards 2027"]]}];
+  fest:[["Oro","Student Academy Awards 2026"],["Nominación oficial","College Television Awards 2027"]],
+  en:{tipo:"Documentary",dirRol:"Direction, production and editing",rol:"Color grading",d:"Final color for the documentary, from camera footage to the version that reaches the screen and the awards.",
+   fest:[["Gold","Student Academy Awards 2026"],["Official nominee","College Television Awards 2027"]]}}]);
 // Sin yt (tráiler pendiente) la columna del tráiler muestra el aviso "Tráiler pronto".
 COLLABS.forEach((c,i)=>{if(c.yt)VIDEOS['collab'+i]=c.yt});
 function collab(k){const c=COLLABS[k];
   $('#collabs').innerHTML=`<div class="cf">
-    <button class="cfp" style="background-image:url(${c.img})" aria-label="Ampliar afiche de ${c.t}" data-zoom="${k}"><i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></i></button>
+    <button class="cfp" style="background-image:url(${c.img})" aria-label="${T('Ampliar afiche de','Enlarge poster for')} ${c.t}" data-zoom="${k}"><i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></i></button>
     <div class="cfi">
-      <div class="inst">${c.inst?`<b>${c.inst}</b>`:''}<span>Colaboración con ${c.dir}${c.instL?`<br>${c.instL}`:''}</span></div>
+      <div class="inst">${c.inst?`<b>${c.inst}</b>`:''}<span>${T('Colaboración con','Collaboration with')} ${c.dir}${c.instL?`<br>${c.instL}`:''}</span></div>
       <span class="mono">${c.tipo} · ${c.year}</span>
       <h3>${c.t}</h3>
       <div class="who">${c.dirRol}: ${c.dir}</div>
-      <span class="role">Mi rol · ${c.rol}</span>
+      <span class="role">${T('Mi rol','My role')} · ${c.rol}</span>
       <p class="d">${c.d}</p>
       <ul class="fest">${(c.fest||[]).map(f=>Array.isArray(f)?`<li><b>${f[0]}</b> · ${f[1]}</li>`:`<li>${f}</li>`).join('')}</ul>
     </div>
-    ${c.yt?`<div class="cfv"><button class="cft" style="background-image:url(${c.still})" data-c="${k}" aria-label="Ver tráiler"><span class="ivplay"></span><i>TRÁILER</i></button>
-      <button class="cta ghost" data-c="${k}">Ver tráiler</button></div>`:`<div class="cfv"><div class="cft soon" role="img" aria-label="Tráiler disponible pronto" style="--img:url(${c.img})"><span>Tráiler<br>pronto</span></div></div>`}
+    ${c.yt?`<div class="cfv"><button class="cft" style="background-image:url(${c.still})" data-c="${k}" aria-label="${T('Ver tráiler','Watch trailer')}"><span class="ivplay"></span><i>${T('TRÁILER','TRAILER')}</i></button>
+      <button class="cta ghost" data-c="${k}">${T('Ver tráiler','Watch trailer')}</button></div>`:`<div class="cfv"><div class="cft soon" role="img" aria-label="${T('Tráiler disponible pronto','Trailer coming soon')}" style="--img:url(${c.img})"><span>${T('Tráiler<br>pronto','Trailer<br>coming soon')}</span></div></div>`}
   </div>${COLLABS.length>1?`<div class="cgrid">${COLLABS.map((o,j)=>`<button class="${j===k?'on':''}" data-pick="${j}" aria-pressed="${j===k}"><div class="pp" style="background-image:url(${o.img})"></div><b>${o.t}</b><span>${o.inst?o.inst+' · ':''}${o.rol}</span></button>`).join('')}</div>`:''}`;
   $$('#collabs [data-c]').forEach(b=>b.onclick=()=>openVideo('collab'+b.dataset.c));
-  $$('#collabs [data-zoom]').forEach(b=>b.onclick=()=>openImage(COLLABS[+b.dataset.zoom].imgL||COLLABS[+b.dataset.zoom].img,'Afiche de '+COLLABS[+b.dataset.zoom].t));
+  $$('#collabs [data-zoom]').forEach(b=>b.onclick=()=>openImage(COLLABS[+b.dataset.zoom].imgL||COLLABS[+b.dataset.zoom].img,T('Afiche de ','Poster for ')+COLLABS[+b.dataset.zoom].t));
   $$('#collabs [data-pick]').forEach(b=>b.onclick=()=>collab(+b.dataset.pick))}
-$('#colN').textContent=`${COLLABS.length} proyecto${COLLABS.length>1?'s':''}`;
+$('#colN').textContent=`${COLLABS.length} ${T('proyecto','project')}${COLLABS.length>1?'s':''}`;
 collab(0);
 
 /* ---------- Color ---------- */
 // Escenas reales: assets/color/<f>-log.jpg (antes) y <f>.jpg (tu etalonaje final)
-const SCENES=[{f:"piel",n:"Piel"},{f:"retrato",n:"Retrato"},{f:"entrevista",n:"Entrevista"},{f:"nocturno",n:"Nocturno"},{f:"contraluz",n:"Contraluz"},{f:"costa-nublada",n:"Costa nublada"},{f:"drone-costa",n:"Drone · costa"},{f:"sendero",n:"Sendero"},{f:"cascada",n:"Cascada"},{f:"drone-canoa",n:"Drone · canoa"},{f:"detalle",n:"Detalle"},{f:"gastronomia",n:"Gastronomía"},{f:"laguna",n:"Laguna"},{f:"exterior",n:"Exterior"},{f:"playa",n:"Playa"},{f:"rio",n:"Drone · río"},{f:"valle",n:"Drone · valle"},{f:"campo",n:"Drone · campo"},{f:"mar",n:"Drone · mar"},{f:"atardecer",n:"Atardecer"}];
+const SCENES=tr([{f:"piel",n:"Piel",en:{n:"Skin"}},{f:"retrato",n:"Retrato",en:{n:"Portrait"}},{f:"entrevista",n:"Entrevista",en:{n:"Interview"}},{f:"nocturno",n:"Nocturno",en:{n:"Night"}},{f:"contraluz",n:"Contraluz",en:{n:"Backlight"}},{f:"costa-nublada",n:"Costa nublada",en:{n:"Cloudy coast"}},{f:"drone-costa",n:"Drone · costa",en:{n:"Drone · coast"}},{f:"sendero",n:"Sendero",en:{n:"Trail"}},{f:"cascada",n:"Cascada",en:{n:"Waterfall"}},{f:"drone-canoa",n:"Drone · canoa",en:{n:"Drone · canoe"}},{f:"detalle",n:"Detalle",en:{n:"Detail"}},{f:"gastronomia",n:"Gastronomía",en:{n:"Food"}},{f:"laguna",n:"Laguna",en:{n:"Lagoon"}},{f:"exterior",n:"Exterior",en:{n:"Exterior"}},{f:"playa",n:"Playa",en:{n:"Beach"}},{f:"rio",n:"Drone · río",en:{n:"Drone · river"}},{f:"valle",n:"Drone · valle",en:{n:"Drone · valley"}},{f:"campo",n:"Drone · campo",en:{n:"Drone · fields"}},{f:"mar",n:"Drone · mar",en:{n:"Drone · sea"}},{f:"atardecer",n:"Atardecer",en:{n:"Sunset"}}]);
 function scene(i){const f=SCENES[i].f;
-  $('#gA').innerHTML=`<img src="assets/color/${f}-log.jpg" alt="${SCENES[i].n}, material plano antes de colorizar">`;
-  $('#gB').innerHTML=`<img src="assets/color/${f}.jpg" alt="${SCENES[i].n}, con etalonaje">`;
+  $('#gA').innerHTML=`<img src="assets/color/${f}-log.jpg" alt="${SCENES[i].n}, ${T('material plano antes de colorizar','flat footage before grading')}">`;
+  $('#gB').innerHTML=`<img src="assets/color/${f}.jpg" alt="${SCENES[i].n}, ${T('con etalonaje','graded')}">`;
   $$('#scenes button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)})}
 $('#scenes').innerHTML=SCENES.map((sc,i)=>`<button style="background-image:url(assets/color/mini/${sc.f}.jpg)" title="${sc.n}"><span>${sc.n}</span></button>`).join('');
 $$('#scenes button').forEach((b,i)=>b.onclick=()=>scene(i));
@@ -1063,26 +1132,33 @@ gr.onpointerdown=e=>{dg=true;gr.setPointerCapture(e.pointerId);sp(e.clientX)};gr
 
 
 /* ---------- Flujo de trabajo (nodos) ---------- */
-const FLOW=[
- {k:"idea",n:"Idea",s:"Preproducción",c:"#5b6f8a",d:"Reunión para entender qué necesitas, para quién es y dónde se va a publicar. Defino referencias, guion o preguntas y el plan de rodaje.",r:["Propuesta y presupuesto","Guion o cuestionario","Plan de rodaje"]},
- {k:"rodaje",n:"Rodaje",s:"Cámara y drone",c:"#8c6c4c",d:"Grabo en locación con cámara, luz y sonido directo, y sumo tomas aéreas con drone cuando la historia lo pide. En entrevistas cuido el encuadre y que la voz quede limpia desde el origen.",r:["Tomas de cámara en 4K","Tomas aéreas con drone","Sonido directo de entrevistas"]},
- {k:"edicion",n:"Edición",s:"Montaje",c:"#4c7a76",d:"Ordeno el material, armo la estructura y le doy ritmo. Las versiones horizontal y vertical salen del mismo proyecto.",r:["Primer corte para revisar","Ajustes según tus comentarios"]},
- {k:"graficos",n:"Gráficos",s:"Títulos y subtítulos",c:"#4c7a76",d:"Títulos animados, animación de logos, infografías, lower thirds, efectos y subtítulos con el estilo de la marca, pensados para que el video se entienda incluso sin sonido.",r:["Títulos y textos animados","Animación de logos","Infografías","Lower thirds para entrevistas","Subtítulos","Efectos y transiciones"]},
- {k:"color",n:"Color",s:"Etalonaje",c:"#4c7a76",d:"Paso el material plano a su look final, igualo cámaras y drone y cuido que las pieles se vean naturales.",r:["Color igualado en todo el video","Look a medida de la marca o la historia"]},
- {k:"audio",n:"Audio",s:"Música y mezcla",c:"#4c7a76",d:"Limpio voces, elijo y edito la música al corte y mezclo con el volumen correcto para cada plataforma.",r:["Voces limpias","Música editada al corte","Mezcla a −14 LUFS para redes"]},
- {k:"entrega",n:"Entrega",s:"Exportación",c:"#6d7a45",d:"Exporto los masters en los formatos que necesites, listos para subir a redes, web o televisión.",r:["Masters 16:9, 9:16 y 1:1","Subtítulos si los necesitas"]}];
+const FLOW=tr([
+ {k:"idea",n:"Idea",s:"Preproducción",c:"#5b6f8a",d:"Reunión para entender qué necesitas, para quién es y dónde se va a publicar. Defino referencias, guion o preguntas y el plan de rodaje.",r:["Propuesta y presupuesto","Guion o cuestionario","Plan de rodaje"],
+  en:{n:"Idea",s:"Pre-production",d:"A meeting to understand what you need, who it's for and where it will be published. I set references, a script or questions, and the shoot plan.",r:["Proposal and budget","Script or questionnaire","Shoot plan"]}},
+ {k:"rodaje",n:"Rodaje",s:"Cámara y drone",c:"#8c6c4c",d:"Grabo en locación con cámara, luz y sonido directo, y sumo tomas aéreas con drone cuando la historia lo pide. En entrevistas cuido el encuadre y que la voz quede limpia desde el origen.",r:["Tomas de cámara en 4K","Tomas aéreas con drone","Sonido directo de entrevistas"],
+  en:{n:"Shoot",s:"Camera and drone",d:"I film on location with camera, lights and location sound, and add drone shots when the story calls for it. In interviews I take care of the framing and get clean audio at the source.",r:["4K camera footage","Drone aerial shots","Location sound for interviews"]}},
+ {k:"edicion",n:"Edición",s:"Montaje",c:"#4c7a76",d:"Ordeno el material, armo la estructura y le doy ritmo. Las versiones horizontal y vertical salen del mismo proyecto.",r:["Primer corte para revisar","Ajustes según tus comentarios"],
+  en:{n:"Edit",s:"Editing",d:"I organize the footage, build the structure and give it rhythm. Horizontal and vertical versions come out of the same project.",r:["First cut for review","Changes based on your notes"]}},
+ {k:"graficos",n:"Gráficos",s:"Títulos y subtítulos",c:"#4c7a76",d:"Títulos animados, animación de logos, infografías, lower thirds, efectos y subtítulos con el estilo de la marca, pensados para que el video se entienda incluso sin sonido.",r:["Títulos y textos animados","Animación de logos","Infografías","Lower thirds para entrevistas","Subtítulos","Efectos y transiciones"],
+  en:{n:"Graphics",s:"Titles and subtitles",d:"Animated titles, logo animation, infographics, lower thirds, effects and subtitles in the brand's style, designed so the video works even with the sound off.",r:["Animated titles and text","Logo animation","Infographics","Lower thirds for interviews","Subtitles","Effects and transitions"]}},
+ {k:"color",n:"Color",s:"Etalonaje",c:"#4c7a76",d:"Paso el material plano a su look final, igualo cámaras y drone y cuido que las pieles se vean naturales.",r:["Color igualado en todo el video","Look a medida de la marca o la historia"],
+  en:{n:"Color",s:"Grading",d:"I take the flat footage to its final look, match cameras and drone, and make sure skin tones look natural.",r:["Consistent color across the video","A look tailored to the brand or the story"]}},
+ {k:"audio",n:"Audio",s:"Música y mezcla",c:"#4c7a76",d:"Limpio voces, elijo y edito la música al corte y mezclo con el volumen correcto para cada plataforma.",r:["Voces limpias","Música editada al corte","Mezcla a −14 LUFS para redes"],
+  en:{n:"Audio",s:"Music and mix",d:"I clean up voices, choose and cut the music to the edit, and mix at the right loudness for each platform.",r:["Clean voices","Music cut to the edit","Mix at −14 LUFS for social media"]}},
+ {k:"entrega",n:"Entrega",s:"Exportación",c:"#6d7a45",d:"Exporto los masters en los formatos que necesites, listos para subir a redes, web o televisión.",r:["Masters 16:9, 9:16 y 1:1","Subtítulos si los necesitas"],
+  en:{n:"Delivery",s:"Export",d:"I export the masters in the formats you need, ready to upload to social media, the web or TV.",r:["16:9, 9:16 and 1:1 masters","Subtitles if you need them"]}}]);
 $('#nodes').innerHTML=FLOW.map((f,i)=>`<button class="node" style="--c:${f.c}" data-i="${i}" aria-label="${f.n}: ${f.s}"><div class="nh"><b>${f.n.toUpperCase()}</b><i>${String(i+1).padStart(2,'0')}</i></div><img src="assets/proceso/${f.k}.jpg" alt="${f.n}: ${f.s}" loading="lazy"><div class="ns">${f.s}</div>${i<FLOW.length-1?'<span class="wire"></span>':''}<span class="out"></span></button>`).join('');
 let fi=0,fAuto=!RM,fT;
-if(RM)$('#flowSt').firstChild.textContent='en pausa · ';
+if(RM)$('#flowSt').firstChild.textContent=T('en pausa · ','paused · ');
 function flowCenter(i){if(innerWidth>640)return;const w=$('.nodes-wrap'),n=$$('.node')[i];if(!w||!n)return;const wr=w.getBoundingClientRect(),nr=n.getBoundingClientRect();
   w.scrollTo({left:w.scrollLeft+(nr.left-wr.left)-(w.clientWidth-nr.width)/2,behavior:RM?'auto':'smooth'})}
 function flowSet(i){fi=i;flowCenter(i);$$('.node').forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('past',k<i)});
   const f=FLOW[i];
-  $('#fdet').innerHTML=`<div><span class="mono">Nodo ${String(i+1).padStart(2,'0')} · ${f.s}</span><h3>${f.n}</h3><p>${f.d}</p></div>
-   <div><span class="mono">Lo que recibes</span><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-   <div><span class="mono">Avance del proyecto</span><p style="margin-top:8px;font-family:var(--mono);font-size:22px;color:var(--tx)">${String(i+1).padStart(2,'0')} / 07</p><div class="bar"><i style="width:${(i+1)/FLOW.length*100}%"></i></div></div>`}
+  $('#fdet').innerHTML=`<div><span class="mono">${T('Nodo','Node')} ${String(i+1).padStart(2,'0')} · ${f.s}</span><h3>${f.n}</h3><p>${f.d}</p></div>
+   <div><span class="mono">${T('Lo que recibes','What you get')}</span><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div><span class="mono">${T('Avance del proyecto','Project progress')}</span><p style="margin-top:8px;font-family:var(--mono);font-size:22px;color:var(--tx)">${String(i+1).padStart(2,'0')} / 07</p><div class="bar"><i style="width:${(i+1)/FLOW.length*100}%"></i></div></div>`}
 function flowTick(){if(!fAuto)return;flowSet((fi+1)%FLOW.length)}
-$$('.node').forEach(n=>n.onclick=()=>{fAuto=false;$('#flowSt').textContent='pausado · nodo seleccionado';flowSet(+n.dataset.i)});
+$$('.node').forEach(n=>n.onclick=()=>{fAuto=false;$('#flowSt').textContent=T('pausado · nodo seleccionado','paused · node selected');flowSet(+n.dataset.i)});
 flowSet(0);
 new IntersectionObserver(es=>es.forEach(e=>{clearInterval(fT);if(e.isIntersecting&&fAuto)fT=setInterval(flowTick,2600)}),{threshold:.3}).observe($('.flow'));
 
@@ -1100,11 +1176,13 @@ new IntersectionObserver(es=>es.forEach(e=>{clearInterval(fT);if(e.isIntersectin
 
 
 /* ---------- Bin de tomas sueltas (se cargan solo al mirarlas) ---------- */
-const TOMAS=[["colibri","Colibrí en la mano","DOC","0.9 s"],["playa-amanecer","Orilla en calma","CANOA","4.0 s"],["tucan","Tucán","DOC","1.1 s"],["encocado","Mesa frente al mar","CANOA","4.0 s"],
- ["ninos","Niños en la escuela","DOC","1.6 s"],["almuerzo","Almuerzo comunitario","DOC","1.7 s"],["proa","En la proa","DOC","0.7 s"],["campo-seco","Campo seco","DOC","2.3 s"],
- ["arroz","Manos y arroz","DOC","1.4 s"],["plato","Plato · detalle","CANOA","4.0 s"],["niebla","Niebla en la selva","DOC","2.3 s"],["pizza","Pizza al horno","CANOA","2.1 s"],
- ["dosel","Selva desde arriba","DOC","2.6 s"],["flores","Flores frente al mar","CANOA","2.4 s"],["cabanas","Cabañas","CANOA","4.0 s"],["mono","Mono","DOC","0.9 s"]];
-$('#bgrid').innerHTML=TOMAS.map((t,i)=>`<div class="tk" data-i="${i}" tabindex="0" role="button" aria-label="Reproducir toma: ${t[1]}"><video muted playsinline preload="none" poster="assets/tomas/${t[0]}.jpg" src="assets/tomas/${t[0]}.mp4"></video><span class="tn">${t[2]}_${String(i+1).padStart(3,'0')}</span><div class="tl"><span>${t[1]}</span><i>${t[3]}</i></div><span class="pr"></span></div>`).join('');
+const TOMAS=[["colibri","Colibrí en la mano","DOC","0.9 s","Hummingbird in hand"],["playa-amanecer","Orilla en calma","CANOA","4.0 s","Calm shore"],["tucan","Tucán","DOC","1.1 s","Toucan"],["encocado","Mesa frente al mar","CANOA","4.0 s","Table by the sea"],
+ ["ninos","Niños en la escuela","DOC","1.6 s","Kids at school"],["almuerzo","Almuerzo comunitario","DOC","1.7 s","Community lunch"],["proa","En la proa","DOC","0.7 s","At the bow"],["campo-seco","Campo seco","DOC","2.3 s","Dry field"],
+ ["arroz","Manos y arroz","DOC","1.4 s","Hands and rice"],["plato","Plato · detalle","CANOA","4.0 s","Plate · detail"],["niebla","Niebla en la selva","DOC","2.3 s","Mist in the forest"],["pizza","Pizza al horno","CANOA","2.1 s","Wood-fired pizza"],
+ ["dosel","Selva desde arriba","DOC","2.6 s","Forest from above"],["flores","Flores frente al mar","CANOA","2.4 s","Flowers by the sea"],["cabanas","Cabañas","CANOA","4.0 s","Cabins"],["mono","Mono","DOC","0.9 s","Monkey"]];
+// TOMAS: [archivo, título, origen, duración, título en inglés]
+if(EN)TOMAS.forEach(t=>t[1]=t[4]);
+$('#bgrid').innerHTML=TOMAS.map((t,i)=>`<div class="tk" data-i="${i}" tabindex="0" role="button" aria-label="${T('Reproducir toma','Play shot')}: ${t[1]}"><video muted playsinline preload="none" poster="assets/tomas/${t[0]}.jpg" src="assets/tomas/${t[0]}.mp4"></video><span class="tn">${t[2]}_${String(i+1).padStart(3,'0')}</span><div class="tl"><span>${t[1]}</span><i>${t[3]}</i></div><span class="pr"></span></div>`).join('');
 $$('.tk').forEach(tk=>{const v=tk.querySelector('video'),pr=tk.querySelector('.pr'),d=tk.querySelector('.tl i');
   v.addEventListener('timeupdate',()=>{pr.style.width=(v.currentTime/v.duration*100||0)+'%'});
   const go=()=>{tk.classList.add('play');v.currentTime=0;v.play().catch(()=>{})};
@@ -1118,13 +1196,13 @@ $$('.tk').forEach(tk=>{const v=tk.querySelector('video'),pr=tk.querySelector('.p
 if(!RM&&matchMedia('(hover:none)').matches){const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target.querySelector('video');e.target.classList.add('play');v.play().catch(()=>{});io2.unobserve(e.target)}}),{threshold:.7});$$('.tk').forEach(t=>io2.observe(t))}
 
 /* ---------- Entrevistas reales (Jama Coaque) ---------- */
-const IV=[{k:"cabana",d:12.6,n:"Jerry Toth",r:"Cofundador de TMA · en la cabaña",l:"−21,6",p:"−6,5"},
- {k:"rio",d:12.0,n:"Danny Murillo",r:"Gerente de operaciones en Jama Coaque · junto al río",l:"−17,2",p:"−2,9"},
- {k:"bosque",d:10.7,n:"Moisés Tenorio Mendoza",r:"Biólogo de campo · en el bosque",l:"−26,9",p:"−11,4"},
- {k:"ms-celia",d:14.5,n:"Celia Cabrera",r:"Unidad de Protección de ACNUR Guayaquil · Monte Sinaí"},
- {k:"ms-maria",d:12.6,n:"María Eugenia Delgado",r:"Líder comunitaria de la Nueva Esperanza · Monte Sinaí"},
- {k:"ms-vocero",d:14.7,n:"Monte Sinaí · Vistazo",r:"Reportaje en Monte Sinaí"},
- {k:"ms-alberto",d:6.5,n:"Alberto Pineda",r:"Profesor de deporte del CDH · Monte Sinaí"}];
+const IV=tr([{k:"cabana",d:12.6,n:"Jerry Toth",r:"Cofundador de TMA · en la cabaña",l:"−21,6",p:"−6,5",en:{r:"Co-founder of TMA · at the cabin"}},
+ {k:"rio",d:12.0,n:"Danny Murillo",r:"Gerente de operaciones en Jama Coaque · junto al río",l:"−17,2",p:"−2,9",en:{r:"Operations manager at Jama Coaque · by the river"}},
+ {k:"bosque",d:10.7,n:"Moisés Tenorio Mendoza",r:"Biólogo de campo · en el bosque",l:"−26,9",p:"−11,4",en:{r:"Field biologist · in the forest"}},
+ {k:"ms-celia",d:14.5,n:"Celia Cabrera",r:"Unidad de Protección de ACNUR Guayaquil · Monte Sinaí",en:{r:"UNHCR Protection Unit, Guayaquil · Monte Sinaí"}},
+ {k:"ms-maria",d:12.6,n:"María Eugenia Delgado",r:"Líder comunitaria de la Nueva Esperanza · Monte Sinaí",en:{r:"Community leader in Nueva Esperanza · Monte Sinaí"}},
+ {k:"ms-vocero",d:14.7,n:"Monte Sinaí · Vistazo",r:"Reportaje en Monte Sinaí",en:{r:"News feature in Monte Sinaí"}},
+ {k:"ms-alberto",d:6.5,n:"Alberto Pineda",r:"Profesor de deporte del CDH · Monte Sinaí",en:{r:"Sports teacher at the CDH · Monte Sinaí"}}]);
 (()=>{const v=$('#ivv'),box=$('#ivp'),fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');let cur=0;
   $('#ivl').innerHTML=IV.map((x,i)=>`<button style="background-image:url(assets/entrevistas/${x.k}.jpg)" data-i="${i}" aria-label="${x.n}"><span>${x.n}</span></button>`).join('');
   function load(i,play){cur=i;const x=IV[i];v.src=`assets/entrevistas/${x.k}.mp4`;v.poster=`assets/entrevistas/${x.k}.jpg`;
@@ -1174,41 +1252,51 @@ const SRV_ICO={
  web:`<svg viewBox="0 0 96 54"><rect x="10" y="8" width="58" height="38" rx="2" fill="#141413" stroke="#8b8880"/><path d="M10 15h58" stroke="#8b8880"/><circle cx="15" cy="11.5" r="1.3" fill="#e0483a"/><circle cx="19.5" cy="11.5" r="1.3" fill="#d9a23b"/><circle cx="24" cy="11.5" r="1.3" fill="#4f8a6f"/><rect x="15" y="20" width="26" height="4" fill="#ebe8e1"/><rect x="15" y="27" width="34" height="2" fill="#5a5853"/><rect x="15" y="31" width="30" height="2" fill="#5a5853"/><rect x="15" y="37" width="14" height="4" fill="#d9a23b"/><rect x="66" y="18" width="20" height="32" rx="3" fill="#1f1f1d" stroke="#d9a23b"/><rect x="69" y="23" width="14" height="9" fill="#4d6788"/><rect x="69" y="35" width="10" height="2" fill="#5a5853"/><rect x="69" y="39" width="12" height="2" fill="#5a5853"/></svg>`,
  // claqueta
  otra:`<svg viewBox="0 0 96 54"><g transform="rotate(-12 31 20)"><rect x="30" y="13" width="38" height="7" fill="#ebe8e1"/><path d="M34 13l5 7h4l-5-7zM44 13l5 7h4l-5-7zM54 13l5 7h4l-5-7z" fill="#141413"/></g><rect x="30" y="21" width="38" height="25" rx="1" fill="#141413" stroke="#ebe8e1"/><path d="M30 26h38" stroke="#ebe8e1"/><path d="M34 32h14M34 37h22M34 42h10" stroke="#5a5853" stroke-width="2"/><path d="M57 36h8M61 32v8" stroke="#d9a23b" stroke-width="2"/></svg>`};
-const SRV=[
- {n:"Video corporativo",s:"16:9 · 1 a 3 min · 1 jornada",img:"corporativo",e:"7 a 10 días",inc:["1 jornada de rodaje con entrevistas","Tomas de apoyo","Edición, color y mezcla","Música"]},
- {n:"Reel para redes",s:"9:16 · hasta 60 s · media jornada",img:"reel",v:true,e:"5 a 7 días",inc:["Media jornada de rodaje","1 video vertical de hasta 60 s","Edición, color y música","Listo para Instagram y TikTok"]},
- {n:"Tomas de drone",s:"4K · media jornada de vuelo",img:"drone",e:"3 a 5 días",inc:["Media jornada de vuelo en 4K","Los clips elegidos con color","Entrega en archivos para tu editor"]},
- {n:"Reportaje o documental",s:"16:9 · varias jornadas · guion",img:"documental",e:"Según el proyecto",inc:["Guion y preproducción","Varias jornadas de rodaje","Edición, color y mezcla"]},
- {n:"Entrevista o podcast",s:"2 cámaras · audio · mezcla",img:"entrevista",e:"5 a 7 días",inc:["2 cámaras","Audio con micrófonos dedicados","Edición y mezcla"]},
- {n:"Editar mi material",s:"edición · color · mezcla",ico:"post",e:"3 a 7 días",inc:["Edición de tu material","Color y mezcla","Versiones para redes si las necesitas"]},
- {n:"Página web o app",s:"hecha a tu medida",ico:"web",e:"Según el proyecto",inc:["Diseño propio, no una plantilla","Funciona bien en el celular","Te ayudo a publicarla"]},
- {n:"Otra cosa",s:"cuéntame tu idea",ico:"otra",e:"Lo vemos juntos",inc:["Cuéntame qué tienes en mente","Te digo si puedo hacerlo y cómo"]}];
+const SRV=tr([
+ {n:"Video corporativo",s:"16:9 · 1 a 3 min · 1 jornada",img:"corporativo",e:"7 a 10 días",inc:["1 jornada de rodaje con entrevistas","Tomas de apoyo","Edición, color y mezcla","Música"],
+  en:{n:"Corporate video",s:"16:9 · 1 to 3 min · 1 shoot day",e:"7 to 10 days",inc:["1 shoot day with interviews","B-roll","Editing, color and mix","Music"]}},
+ {n:"Reel para redes",s:"9:16 · hasta 60 s · media jornada",img:"reel",v:true,e:"5 a 7 días",inc:["Media jornada de rodaje","1 video vertical de hasta 60 s","Edición, color y música","Listo para Instagram y TikTok"],
+  en:{n:"Social media reel",s:"9:16 · up to 60 s · half day",e:"5 to 7 days",inc:["Half-day shoot","1 vertical video up to 60 s","Editing, color and music","Ready for Instagram and TikTok"]}},
+ {n:"Tomas de drone",s:"4K · media jornada de vuelo",img:"drone",e:"3 a 5 días",inc:["Media jornada de vuelo en 4K","Los clips elegidos con color","Entrega en archivos para tu editor"],
+  en:{n:"Drone footage",s:"4K · half day of flying",e:"3 to 5 days",inc:["Half a day of 4K flying","Selected clips, color graded","Delivered as files for your editor"]}},
+ {n:"Reportaje o documental",s:"16:9 · varias jornadas · guion",img:"documental",e:"Según el proyecto",inc:["Guion y preproducción","Varias jornadas de rodaje","Edición, color y mezcla"],
+  en:{n:"News feature or documentary",s:"16:9 · several shoot days · script",e:"Depends on the project",inc:["Script and pre-production","Several shoot days","Editing, color and mix"]}},
+ {n:"Entrevista o podcast",s:"2 cámaras · audio · mezcla",img:"entrevista",e:"5 a 7 días",inc:["2 cámaras","Audio con micrófonos dedicados","Edición y mezcla"],
+  en:{n:"Interview or podcast",s:"2 cameras · audio · mix",e:"5 to 7 days",inc:["2 cameras","Audio with dedicated mics","Editing and mix"]}},
+ {n:"Editar mi material",s:"edición · color · mezcla",ico:"post",e:"3 a 7 días",inc:["Edición de tu material","Color y mezcla","Versiones para redes si las necesitas"],
+  en:{n:"Edit my footage",s:"editing · color · mix",e:"3 to 7 days",inc:["Editing of your footage","Color and mix","Social media versions if you need them"]}},
+ {n:"Página web o app",s:"hecha a tu medida",ico:"web",e:"Según el proyecto",inc:["Diseño propio, no una plantilla","Funciona bien en el celular","Te ayudo a publicarla"],
+  en:{n:"Website or app",s:"made to measure",e:"Depends on the project",inc:["Original design, not a template","Works well on phones","I help you get it online"]}},
+ {n:"Otra cosa",s:"cuéntame tu idea",ico:"otra",e:"Lo vemos juntos",inc:["Cuéntame qué tienes en mente","Te digo si puedo hacerlo y cómo"],
+  en:{n:"Something else",s:"tell me your idea",e:"We'll work it out together",inc:["Tell me what you have in mind","I'll tell you if I can do it and how"]}}]);
 (()=>{let sel=-1;const OTRO=SRV.length-1;
   $('#pre').innerHTML=SRV.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="pth${x.v?' v':''}${x.ico?' g':''}"${x.img?` style="background-image:url(assets/contacto/${x.img}.jpg)"`:''} aria-hidden="true">${x.ico?SRV_ICO[x.ico]:''}</span><span class="pnm"><b>${x.n}</b><span>${x.s}</span></span></button>`).join('');
   const lc=s=>s[0].toLowerCase()+s.slice(1);
   function pick(i){sel=i;const x=SRV[i];
     $$('#pre button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-    $('#inN').textContent=x.n;$('#inH').textContent='Esto incluye:';
+    $('#inN').textContent=x.n;$('#inH').textContent=T('Esto incluye:','What it includes:');
     $('#inc').innerHTML=x.inc.map(t=>`<li>${t}</li>`).join('');$('#inc').hidden=false;
     $('#inEv').textContent=x.e;$('#inE').hidden=false;
-    $('#cPrec').textContent=i===OTRO?'Pedir precios':`Pedir precios de ${lc(x.n)}`;
+    $('#cPrec').textContent=i===OTRO?T('Pedir precios','Ask for prices'):T(`Pedir precios de ${lc(x.n)}`,`Ask for prices: ${lc(x.n)}`);
     $('#pbN').textContent=x.n;$('#pbar').classList.add('on');$('#done').classList.remove('on')}
-  const hola=()=>{const n=$('#cName').value.trim();return `Hola Ronald${n?`, soy ${n}`:''}.`};
+  const hola=()=>{const n=$('#cName').value.trim();return EN?`Hi Ronald${n?`, I'm ${n}`:''}.`:`Hola Ronald${n?`, soy ${n}`:''}.`};
   const send=t=>{$('#done').classList.add('on');window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`,'_blank','noopener')};
-  const prop=()=>send(`${hola()} ${sel<0?'Quiero una propuesta para un proyecto.':sel===OTRO?'Tengo una idea para un proyecto y quiero contártela.':`Quiero una propuesta para: ${lc(SRV[sel].n)}.`}`);
+  const prop=()=>send(`${hola()} ${sel<0?T('Quiero una propuesta para un proyecto.',"I'd like a proposal for a project."):sel===OTRO?T('Tengo una idea para un proyecto y quiero contártela.',"I have an idea for a project and I'd like to tell you about it."):T(`Quiero una propuesta para: ${lc(SRV[sel].n)}.`,`I'd like a proposal for: ${lc(SRV[sel].n)}.`)}`);
   $('#pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
   $('#cProp').onclick=prop;$('#pbProp').onclick=prop;
   // En el celular la barra fija se esconde cuando los botones del inspector ya están en pantalla
   new IntersectionObserver(es=>es.forEach(e=>$('#pbar').classList.toggle('near',e.isIntersecting))).observe($('#cProp'));
-  $('#cPrec').onclick=()=>send(`${hola()} ${sel<0||sel===OTRO?'¿Me pasas tus precios?':`¿Me pasas precios de ${lc(SRV[sel].n)}?`}`);
+  $('#cPrec').onclick=()=>send(`${hola()} ${sel<0||sel===OTRO?T('¿Me pasas tus precios?','Could you send me your prices?'):T(`¿Me pasas precios de ${lc(SRV[sel].n)}?`,`Could you send me prices for: ${lc(SRV[sel].n)}?`)}`);
   // "Cotizar un proyecto digital" (sección Sobre mí): deja elegido "Página web o app"
   $('#digCta').addEventListener('click',()=>pick(SRV.findIndex(x=>x.ico==='web')))})();
 
 /* Red de colaboradores: mensaje según el oficio elegido */
 (()=>{const bs=[...$$('#roles button')],a=$('#unirme');
   const up=()=>{const r=bs.filter(b=>b.classList.contains('on')).map(b=>b.textContent.toLowerCase());
-    const oficio=r.length?r.join(', ').replace(/, ([^,]*)$/,' y $1'):'creativo audiovisual';
-    a.href=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(`Hola Ronald, vi tu portafolio. Soy ${oficio} y me gustaría ser parte de tu red de colaboradores. Te comparto mi trabajo: `)}`};
+    const oficio=r.length?r.join(', ').replace(/, ([^,]*)$/,T(' y $1',' and $1')):T('creativo audiovisual','video creative');
+    const msg=EN?`Hi Ronald, I saw your portfolio. I work as ${/^[aeiou]/.test(oficio)?'an':'a'} ${oficio} and I'd like to join your collaborator network. Here's my work: `
+      :`Hola Ronald, vi tu portafolio. Soy ${oficio} y me gustaría ser parte de tu red de colaboradores. Te comparto mi trabajo: `;
+    a.href=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`};
   bs.forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));up()});up()})();
 
 /* ---------- Inicio ---------- */
