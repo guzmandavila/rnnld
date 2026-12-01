@@ -273,6 +273,10 @@
   .cgrid button{text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
   .cgrid .pp{aspect-ratio:2/3;background:#000 center/cover;border:1px solid var(--line);transition:border-color .2s}
   .cgrid button:hover .pp,.cgrid button.on .pp{border-color:var(--hi)}
+  .cft.soon{cursor:default;display:grid;place-items:center;overflow:hidden}
+  .cft.soon:hover{border-color:var(--line)}
+  .cft.soon::before{content:"";position:absolute;inset:-24px;background:var(--img) center 30%/cover;filter:blur(14px) brightness(.32)}
+  .cft.soon span{position:relative;z-index:1;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:center;color:var(--soft);line-height:1.7}
   .cgrid b{display:block;font-size:13px;margin-top:6px}.cgrid span{font-size:11px;color:var(--mut)}
   @media (max-width:1000px){.vw{grid-template-columns:1fr}.vw .scenes{height:auto;min-height:0;border-left:0;border-top:1px solid var(--line)}
     .cf{grid-template-columns:150px 1fr}.cf>.cfv{grid-column:1/-1}}
@@ -1012,13 +1016,18 @@ const COLLABS=[
  {t:"Nieta 139",tipo:"Documental",year:2025,inst:"NYU",instL:"New York University",dir:"Gabriela Pinasco Nájera",dirRol:"Dirección y edición",rol:"Colorización",
   img:"assets/creditos/nieta-139.jpg",imgL:"assets/creditos/nieta-139-grande.jpg",still:"assets/creditos/nieta-139-trailer.jpg",yt:"f8cfha0sqRM",
   d:"Etalonaje del documental, del material de cámara al color final que se ve en pantalla y en festivales.",
-  fest:[["Ganador","Oklahoma Latin American Film Festival 2025"],"IFFBoston 2026","Guayaquil International Film Festival","PampaDocFest","FESAALP 21°","Astoria Film Festival 2026"]}];
-COLLABS.forEach((c,i)=>VIDEOS['collab'+i]=c.yt);
+  fest:[["Ganador","Oklahoma Latin American Film Festival 2025"],"IFFBoston 2026","Guayaquil International Film Festival","PampaDocFest","FESAALP 21°","Astoria Film Festival 2026"]},
+ {t:"The Last People of Petra",tipo:"Documental",year:2026,inst:"NYU",instL:"New York University",dir:"Lara Dihmis",dirRol:"Dirección, producción y edición",rol:"Colorización",
+  img:"assets/creditos/petra.jpg",imgL:"assets/creditos/petra-grande.jpg",
+  d:"Color final del documental, del material de cámara a la versión que llega a pantalla y a premios.",
+  fest:[["Oro","Student Academy Awards 2026"],["Nominación oficial","College Television Awards 2027"]]}];
+// Sin yt (tráiler pendiente) la columna del tráiler muestra el aviso "Tráiler pronto".
+COLLABS.forEach((c,i)=>{if(c.yt)VIDEOS['collab'+i]=c.yt});
 function collab(k){const c=COLLABS[k];
   $('#collabs').innerHTML=`<div class="cf">
     <button class="cfp" style="background-image:url(${c.img})" aria-label="Ampliar afiche de ${c.t}" data-zoom="${k}"><i><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg></i></button>
     <div class="cfi">
-      <div class="inst"><b>${c.inst}</b><span>Colaboración con ${c.dir}<br>${c.instL}</span></div>
+      <div class="inst">${c.inst?`<b>${c.inst}</b>`:''}<span>Colaboración con ${c.dir}${c.instL?`<br>${c.instL}`:''}</span></div>
       <span class="mono">${c.tipo} · ${c.year}</span>
       <h3>${c.t}</h3>
       <div class="who">${c.dirRol}: ${c.dir}</div>
@@ -1026,9 +1035,9 @@ function collab(k){const c=COLLABS[k];
       <p class="d">${c.d}</p>
       <ul class="fest">${(c.fest||[]).map(f=>Array.isArray(f)?`<li><b>${f[0]}</b> · ${f[1]}</li>`:`<li>${f}</li>`).join('')}</ul>
     </div>
-    <div class="cfv"><button class="cft" style="background-image:url(${c.still})" data-c="${k}" aria-label="Ver tráiler"><span class="ivplay"></span><i>TRÁILER</i></button>
-      <button class="cta ghost" data-c="${k}">Ver tráiler</button></div>
-  </div>${COLLABS.length>1?`<div class="cgrid">${COLLABS.map((o,j)=>`<button class="${j===k?'on':''}" data-pick="${j}" aria-pressed="${j===k}"><div class="pp" style="background-image:url(${o.img})"></div><b>${o.t}</b><span>${o.inst} · ${o.rol}</span></button>`).join('')}</div>`:''}`;
+    ${c.yt?`<div class="cfv"><button class="cft" style="background-image:url(${c.still})" data-c="${k}" aria-label="Ver tráiler"><span class="ivplay"></span><i>TRÁILER</i></button>
+      <button class="cta ghost" data-c="${k}">Ver tráiler</button></div>`:`<div class="cfv"><div class="cft soon" role="img" aria-label="Tráiler disponible pronto" style="--img:url(${c.img})"><span>Tráiler<br>pronto</span></div></div>`}
+  </div>${COLLABS.length>1?`<div class="cgrid">${COLLABS.map((o,j)=>`<button class="${j===k?'on':''}" data-pick="${j}" aria-pressed="${j===k}"><div class="pp" style="background-image:url(${o.img})"></div><b>${o.t}</b><span>${o.inst?o.inst+' · ':''}${o.rol}</span></button>`).join('')}</div>`:''}`;
   $$('#collabs [data-c]').forEach(b=>b.onclick=()=>openVideo('collab'+b.dataset.c));
   $$('#collabs [data-zoom]').forEach(b=>b.onclick=()=>openImage(COLLABS[+b.dataset.zoom].imgL||COLLABS[+b.dataset.zoom].img,'Afiche de '+COLLABS[+b.dataset.zoom].t));
   $$('#collabs [data-pick]').forEach(b=>b.onclick=()=>collab(+b.dataset.pick))}
