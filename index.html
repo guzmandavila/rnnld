@@ -200,6 +200,43 @@
   .clip h3{font-size:17px;padding:14px 16px 4px}
   .clip p{padding:0 16px 16px;color:var(--mut);font-size:14px}
 
+  /* ---------- 2b. MEDIOS = visor con dos caras (origen / video) + inspector ---------- */
+  #medios .shead h2{text-wrap:balance}#medios .shead p{flex:1 1 300px}
+  @media (min-width:1001px) and (max-width:1240px){.brand .mono{display:none}.tabs a{padding:6px 8px}}
+  .med{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+  .mbx{background:#000;height:470px;display:grid;place-items:center;padding:14px;overflow:hidden}
+  .mst{position:relative;perspective:1500px}
+  .mbx{position:relative}.mh{position:absolute;inset:0;margin:auto;width:calc(100% - 28px);max-width:784px;aspect-ratio:16/9;height:fit-content;overflow:hidden;visibility:hidden}
+  .mh img,.mh video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mh video{opacity:0}.mh video.on{opacity:1}
+  .mps{display:flex;flex:1;min-width:0}.mps[hidden],.med .transport>[hidden]{display:none!important}
+  .mps button{flex:1;min-width:0;min-height:44px;padding:0 4px;background:none;border:0;border-top:3px solid var(--line);color:var(--mut);font-size:14px;font-weight:600;cursor:pointer;transition:color .2s,border-color .2s}
+  .mps button:hover{color:var(--tx)}.mps button[aria-pressed=true]{color:var(--tx);border-top-color:var(--rec)}
+  .mps button:focus-visible{outline:2px solid var(--hi);outline-offset:-2px}
+  .mst.ver{height:100%;aspect-ratio:9/16}.mst.hor{width:100%;max-width:784px;aspect-ratio:16/9}
+  .mtr{position:absolute;top:0;bottom:0;transform-style:preserve-3d}
+  .mca,.mcb{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .mst.ver .mca{inset:12.5% 0}.mcb{transform:rotateY(180deg)}
+  .mca>*,.mcb>*{position:absolute;top:0;height:100%;max-width:none;object-fit:cover}
+  .mst video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.mst video.on{opacity:1}
+  .hoja{background:var(--tx);color:#171716;container-type:size}
+  .hoja div{height:100%;padding:8cqw;display:flex;flex-direction:column}
+  .hoja b{font-size:14cqw;line-height:1;letter-spacing:-.035em;margin-bottom:7cqw}
+  .hoja span{font-size:6cqw;line-height:1.35;margin-bottom:3cqw}.hoja span:last-child{margin:auto 0 0;font-weight:600}
+  .hor .hoja div{padding:5.5cqw}.hor .hoja b{font-size:9.4cqw;margin-bottom:3.6cqw}.hor .hoja span{font-size:3.9cqw;margin-bottom:0;max-width:24em}
+  .med .transport{flex-wrap:nowrap;gap:14px}.med .transport .b{min-width:44px;height:36px;flex:none}
+  .med input[type=range]{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:36px;background:linear-gradient(var(--mut),var(--mut)) center/100% 1px no-repeat;cursor:grab}
+  .med input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:26px;border-radius:2px;background:var(--rec)}
+  .med input::-moz-range-thumb{width:12px;height:26px;border:0;border-radius:2px;background:var(--rec)}
+  .med input:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+  .med .insp .pc{display:flex;flex-direction:column;gap:18px}
+  .mop{display:grid;gap:8px}
+  .mop button{text-align:left;padding:12px 14px;background:var(--p2);border:1px solid var(--line);border-radius:2px;cursor:pointer;color:var(--mut);font-size:14px;transition:border-color .2s}
+  .mop button b{display:block;color:var(--tx);font-size:17px}
+  .mop button:hover{border-color:var(--mut)}.mop button[aria-pressed=true]{border-color:var(--hi);color:var(--soft)}
+  .med .insp p{margin:0;font-size:15px}.med .row-btn{margin-top:auto}.med .row-btn .cta{flex:1 1 auto;justify-content:center;min-height:44px}
+  @media (max-width:1000px){.med{grid-template-columns:minmax(0,1fr)}.med .row-btn{margin-top:0}.med .panel{scroll-margin-top:calc(var(--navh) + 12px)}}
+  @media (max-width:640px){.mbx{height:auto}.mst.ver{height:auto;width:min(270px,74vw)}.mst.ver.tres{width:min(220px,60vw)}.med .row-btn .cta{width:100%}.med .transport>.mono{display:inline}}
+
   /* ---------- 3. TRABAJOS = visor + inspector + línea de tiempo ---------- */
   .filters{display:flex;gap:6px;flex-wrap:wrap}
   .filters button{background:var(--p2);border:1px solid var(--line);color:var(--mut);padding:7px 14px;border-radius:2px;cursor:pointer;font-size:13px;transition:.2s}
@@ -612,7 +649,7 @@
   <div class="wrap">
     <a href="#inicio" class="brand"><i></i>RNNLD <span class="mono">/ portafolio_2026</span></a>
     <nav class="tabs" id="tabs">
-      <a href="#inicio" data-en="Home">Inicio</a><a href="#servicios" data-en="Services">Servicios</a><a href="#trabajos" data-en="Work">Trabajos</a>
+      <a href="#inicio" data-en="Home">Inicio</a><a href="#servicios" data-en="Services">Servicios</a><a href="#medios" data-en="Newsrooms">Medios</a><a href="#trabajos" data-en="Work">Trabajos</a>
       <a href="#color" data-en="Color &amp; audio">Color y audio</a><a href="#proceso" data-en="Process">Proceso</a><a href="#sobre" data-en="About">Sobre mí</a><a href="#contacto" data-en="Contact">Contacto</a>
     </nav>
     <a href="#contacto" class="cta">Cotizar proyecto</a>
@@ -662,6 +699,29 @@
       <p data-en="Hire me for the whole process or just one part: the shoot, the drone, the edit, the color or the audio.">Puedes contratar el proceso completo o solo una parte: el rodaje, el drone, la edición, el color o el audio.</p>
     </div>
     <div class="bin reveal" id="bin"></div>
+  </div>
+</section>
+
+<!-- ================= 2b. MEDIOS ================= -->
+<!-- Enlace directo para LinkedIn: …/rnnld/#medios. Las tres piezas se definen en MEDIOS, en el script. -->
+<section id="medios" data-label="Medios" data-en-label="Newsrooms" data-color="#56709c">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><span class="mono" data-en="Magazines · newspapers · digital media">Revistas · periódicos · medios digitales</span><h2 data-en="Your newsroom already has the story.<br>I turn it into video.">Tu redacción ya tiene la historia.<br>Yo la llevo a video.</h2></div>
+      <p data-en="Covers, news features, interviews and field coverage turned into social reels or YouTube episodes, with the rigor of your publication.">Portadas, reportajes, entrevistas y coberturas convertidos en reels para redes o en episodios para YouTube, con el rigor de tu medio.</p>
+    </div>
+    <div class="med reveal" id="med">
+      <div class="panel">
+        <div class="ph"><b data-en="VIEWER · FROM STORY TO VIDEO">VISOR · DE LA HISTORIA AL VIDEO</b><span class="mono" id="mName"></span></div>
+        <div class="mbx"><div class="mst" id="mSt"></div></div>
+        <div class="transport"><button class="b" id="mPlay" type="button"></button><span class="mono" id="mL0"></span><input type="range" id="mR" min="0" max="100" value="0"><span class="mono" id="mL1"></span><div class="mps" id="mPs" role="group" aria-label="Formato" data-en-aria="Format" hidden></div></div>
+      </div>
+      <div class="panel insp"><div class="ph"><b data-en="INSPECTOR · STARTING POINT">INSPECTOR · PUNTO DE PARTIDA</b></div><div class="pc">
+        <div class="mop" id="mOp" role="group" aria-label="¿Qué quieres llevar a video?" data-en-aria="What do you want to turn into video?"></div>
+        <p data-en="Your team provides the story and checks the facts. I film, or work with the footage you already have, and deliver a piece ready to publish.">Tu equipo pone la historia y valida los datos. Yo grabo, o trabajo con el material que ya tienes, y entrego la pieza lista para publicar.</p>
+        <div class="row-btn"><a class="cta" id="mWa" target="_blank" rel="noopener" data-en="Propose a pilot episode">Proponer un episodio piloto</a><button class="cta ghost" type="button" id="mFull" data-en="Watch full video">Ver video completo</button></div>
+      </div></div>
+    </div>
   </div>
 </section>
 
@@ -1289,6 +1349,67 @@ const SRV=tr([
   $('#cPrec').onclick=()=>send(`${hola()} ${sel<0||sel===OTRO?T('¿Me pasas tus precios?','Could you send me your prices?'):T(`¿Me pasas precios de ${lc(SRV[sel].n)}?`,`Could you send me prices for: ${lc(SRV[sel].n)}?`)}`);
   // "Cotizar un proyecto digital" (sección Sobre mí): deja elegido "Página web o app"
   $('#digCta').addEventListener('click',()=>pick(SRV.findIndex(x=>x.ico==='web')))})();
+
+/* ---------- Medios: del punto de partida al video ----------
+   a = cara de origen (imagen u hoja de pauta) · b = primer cuadro del video · v = clip mudo que corre al final
+   h = tercera parada en horizontal (b = primer cuadro, v = clip): el visor alterna reel y horizontal hasta que la persona elige
+   full = clave de VIDEOS para "Ver video completo" (sin full, el botón no aparece) */
+(()=>{const hoja=(t,d,s)=>`<div class="hoja"><div><b>${t}</b><span>${d}</span><span>${s}</span></div></div>`;
+  const MEDIOS=[
+   {n:T('Portadas y archivo','Covers and archive'),d:T('Una edición impresa se vuelve reel y episodio para YouTube.','A print issue becomes a reel and a YouTube episode.'),k:'ver',l:[T('Portada','Cover'),'Reel'],
+    a:'<img src="assets/medios/portada.jpg" alt="">',b:'assets/medios/archivo.jpg',v:'assets/medios/archivo.mp4',cap:'Vistazo al Archivo',
+    h:{b:'assets/medios/horizontal.jpg',v:'assets/medios/horizontal.mp4',l:[T('Portada','Cover'),'Reel','YouTube'],t:['',' · 2:56',' · 5:21']}},
+   {n:T('Reportería y noticias','Reporting and news'),d:T('Coberturas, entrevistas y reportajes contados para el celular.','Field coverage, interviews and features told for mobile.'),k:'ver',l:[T('Pauta','Brief'),'Reel'],
+    a:hoja(T('El hielo del Chimborazo',"Chimborazo's ice"),T('Reportaje ambiental sobre el derretimiento de los glaciares, con entrevistas en el lugar.','Environmental feature on the melting glaciers, with on-site interviews.'),T('Vertical, para redes','Vertical, for social media')),
+    b:'assets/medios/reporteria.jpg',v:'assets/medios/reporteria.mp4',cap:'Aún Hay Hielo · 2:08',full:'aun-hay-hielo',vert:true},
+   {n:'YouTube',d:T('Reportajes largos y series documentales en horizontal.','Long features and documentary series in landscape.'),k:'hor',l:[T('Pauta','Brief'),'YouTube'],
+    a:hoja(T('Cómo se imprime una revista','How a magazine is printed'),T('Un recorrido por la imprenta: del papel en bobina a la revista terminada.','A tour of the printing plant: from rolls of paper to the finished magazine.'),T('Horizontal, para YouTube','Landscape, for YouTube')),
+    b:'assets/trabajos/ensa-fabrica.jpg',cap:'Desde la Fábrica · 10:50',full:'ensa-fabrica'}];
+  const N=7,W=100/N+.2,REEL=6.5,st=$('#mSt'),r=$('#mR'),pl=$('#mPlay'),ps=$('#mPs');
+  let S=[],v=null,vh=null,mh=null,cur=0,pos=0,run=0,t0=0,solo=false,paused=false,seen=false;
+  const act=()=>pos===2?vh:pos===1?v:null,play=x=>x.play().catch(e=>{if(e.name!=='AbortError'&&x===act()){paused=true;btn()}});
+  const btn=()=>{const on=act()&&!paused;pl.innerHTML=on?ICO.pause:ICO.play;pl.setAttribute('aria-label',on?T('Pausar','Pause'):T('Reproducir','Play'))};
+  // p: 0 = origen · 1 = reel (o video) · 2 = horizontal
+  function set(p){const was=pos;pos=p>1.999?2:p>.999&&p<1.001?1:p;const p1=Math.min(1,pos),q=Math.max(0,pos-1);r.value=p1*100;
+    S.forEach((s,i)=>{let x=Math.min(1,Math.max(0,(p1-i*.08)/.52));x=x*x*(3-2*x);s.style.transform=`rotateY(${-180*x}deg)`});
+    if(v){v.classList.toggle('on',pos>=1);if(pos===1&&was!==1){paused=false;if(was<1)v.currentTime=0;t0=v.currentTime;play(v);if(vh)vh.preload='auto'}else if(pos!==1)v.pause()}
+    if(mh){const e=q*q*(3-2*q),w=mh.offsetWidth,h=mh.offsetHeight;mh.style.visibility=q?'visible':'hidden';mh.style.opacity=Math.min(1,q*3);
+      mh.style.clipPath=q<1?`inset(0 ${(w-h*9/16)/2*(1-e)}px)`:'none';st.style.transform=q?`scale(${1-(1-h/st.offsetHeight)*Math.min(1,q*3)})`:'';st.style.visibility=q===1?'hidden':'';
+      if(pos===2&&was!==2){paused=false;vh.currentTime=0;vh.classList.add('on');play(vh)}else if(pos!==2)vh.pause();
+      const k=Math.round(pos);$$('#mPs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#mName').textContent=MEDIOS[cur].cap+MEDIOS[cur].h.t[k]}
+    btn()}
+  function go(to){const me=++run,from=pos,s0=performance.now(),d=Math.abs(Math.min(1,to)-Math.min(1,from))*2000+Math.abs(Math.max(1,to)-Math.max(1,from))*900;
+    (function f(t){if(me!==run)return;const x=d?Math.min(1,Math.max(0,t-s0)/d):1;set(x<1?from+(to-from)*x:to);if(x<1)requestAnimationFrame(f)})(s0)}
+  // Con movimiento reducido nada arranca solo: la persona usa el botón o el control
+  const auto=()=>{if(RM)return;solo=true;const me=++run;setTimeout(()=>{if(me===run)go(1)},900)};
+  function pick(i){cur=i;run++;solo=false;pos=0;const m=MEDIOS[i];if(v)v.pause();if(vh)vh.pause();if(mh)mh.remove();v=vh=mh=null;S=[];st.className='mst '+m.k+(m.h?' tres':'');st.style.cssText='';st.innerHTML='';
+    for(let k=0;k<N;k++){const s=document.createElement('div');s.className='mtr';s.setAttribute('aria-hidden','true');s.style.cssText=`left:${k*100/N}%;width:${W}%`;
+      s.innerHTML=`<div class="mca">${m.a}</div><div class="mcb"><img src="${m.b}" alt=""></div>`;
+      for(const c of s.children){c.firstElementChild.style.width=1e4/W+'%';c.firstElementChild.style.left=-k*1e4/N/W+'%'}st.append(s);S.push(s)}
+    if(m.v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.preload='metadata';v.src=m.v;st.append(v)}
+    if(m.h){mh=document.createElement('div');mh.className='mh';mh.innerHTML=`<img src="${m.h.b}" alt="">`;const x=vh=document.createElement('video'),y=v;x.muted=x.playsInline=true;x.preload='none';x.src=m.h.v;mh.append(x);st.after(mh);
+      // Alterna solo mientras nadie elija una parada; después se queda en la elegida
+      x.onended=()=>{if(x!==vh||pos!==2)return;if(solo)go(1);else{x.currentTime=0;play(x)}};
+      y.ontimeupdate=()=>{if(y===v&&solo&&pos===1&&!y.paused&&(y.currentTime<t0||y.currentTime-t0>=REEL))go(2)};
+      ps.innerHTML=m.h.l.map((l,k)=>`<button type="button" data-k="${k}">${l}</button>`).join('')}
+    ps.hidden=!m.h;r.hidden=$('#mL0').hidden=$('#mL1').hidden=!!m.h;
+    $$('#mOp button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+    $('#mName').textContent=m.cap;$('#mL0').textContent=m.l[0];$('#mL1').textContent=m.l[1];$('#mFull').hidden=!m.full;$('#mFull').style.display=m.full?'':'none';
+    r.setAttribute('aria-label',T(`De ${m.l[0].toLowerCase()} a ${m.l[1]}`,`From ${m.l[0].toLowerCase()} to ${m.l[1]}`));
+    $('#mWa').href=`https://wa.me/${WA_NUM}?text=${encodeURIComponent(T(`Hola Ronald, vi tu página y quiero proponerte un episodio piloto.\n\nTipo: ${m.n}\nMedio: \nTema: \nFecha: `,`Hi Ronald, I saw your website and I'd like to propose a pilot episode.\n\nType: ${m.n}\nPublication: \nTopic: \nDate: `))}`;
+    set(0);layoutNav()}
+  $('#mOp').innerHTML=MEDIOS.map((m,i)=>`<button type="button" data-i="${i}"><b>${m.n}</b>${m.d}</button>`).join('');
+  $('#mOp').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i);auto();
+    // En pantallas angostas el visor queda arriba de las opciones: se vuelve a mostrar al elegir
+    if(innerWidth<=1000)$('#med .panel').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}};
+  r.oninput=()=>{run++;set(r.value/100)};
+  ps.onclick=e=>{const b=e.target.closest('button');if(b){solo=false;go(+b.dataset.k)}};
+  pl.onclick=()=>{const a=act();if(pos<1){solo=true;return go(1)}if(!v)return openVideo(MEDIOS[cur].full);if(!a)return;paused=!paused;paused?a.pause():play(a);btn()};
+  $('#mFull').onclick=()=>{const m=MEDIOS[cur];if(v&&!v.paused){v.pause();paused=true;btn()}openVideo(m.full,m.vert)};
+  // Nada se descarga hasta acercarse a la sección; fuera de pantalla el clip se pausa
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();pick(0)}},{rootMargin:'900px'}).observe($('#med'));
+  new IntersectionObserver(es=>es.forEach(e=>{if(!S.length)return;if(e.isIntersecting){if(!seen){seen=true;auto()}else if(act()&&!paused)play(act())}else{if(v)v.pause();if(vh)vh.pause()}}),{threshold:.35}).observe($('.mbx'));
+})();
 
 /* Red de colaboradores: mensaje según el oficio elegido */
 (()=>{const bs=[...$$('#roles button')],a=$('#unirme');
